@@ -23,6 +23,7 @@ English: a standalone skill pack that traces paper figures 1:1 into editable pur
 - **t23u：** `paper-figure-workflow-edges-complete`。ORIG 的箭头、连线、分叉都要在；先写边清单再一次画原生连接线。文字不叠不能代替边完整（失败类：字过了、箭头烧掉）。
 - **t29u：** 箭头优先正交 L/Z 弯折、端点接满、少斜线；仍用原生 `headEnd`。悬空短箭或该弯却斜 = FAIL。见 `gold_bars/owner_a2d_t24u/meta/T29U_ORTHO_ARROWS.md`。
 - **t32u：** `paper-figure-arrow-proofread`。交付前校审每条箭头：方向对齐 ORIG、轴尖朝外、不压字、原生 `headEnd`、头够大。见 `gold_bars/owner_a2d_t24u/meta/T32U_ARROW_PROOFREAD.md`。
+- **t34u：** `paper-figure-panel-block-detail`。每个 section/branch 按 ORIG 画内部模块（芯片、短说明、嵌套 Inside），禁止空壳或只精画一支；箭头长度必须跨空隙，禁止无故超短 stub。见 `gold_bars/owner_a2d_t24u/meta/T34U_BLOCK_DETAIL_ARROW_LEN.md`。
 - **t24u–t27u：** `paper-figure-a2d-gold-refine`。质量第一、高效准确（t27u，时间不是死截止）。金标 `gold_bars/owner_a2d_t24u/`。箭头外观学金标小三角，实现用原生 `headEnd`。
 
 安装步骤见 [INSTALL.md](INSTALL.md)。技能关系见 [docs/OVERVIEW.md](docs/OVERVIEW.md)。本地 Cursor 粘贴提示词见 [docs/MASTER_PROMPT_zh.md](docs/MASTER_PROMPT_zh.md)（对话里 `@botdraw`）。
@@ -31,7 +32,7 @@ English: a standalone skill pack that traces paper figures 1:1 into editable pur
 
 | 文件夹 | 一句话职责 |
 | --- | --- |
-| `botdraw` | 主入口。Runtime 只加载一次（t27u 质量第一）。锁定 t12–t19、t22u throughput、t23u 边完整、t24u A2D 金标、t29u 正交箭头、t32u 箭头校审。 |
+| `botdraw` | 主入口。Runtime 只加载一次（t27u 质量第一）。锁定 t12–t19、t22u throughput、t23u 边完整、t24u A2D 金标、t29u 正交箭头、t32u 箭头校审、t34u 板块内部细节与箭头跨距。 |
 | `internaldraw` | 历史别名，指向 `botdraw`（含 gold-bar、media-slot-harmony 与 t12–t19）。新对话请用 botdraw。 |
 | `internaldraw-2` | 历史别名，指向 `botdraw`（与 `internaldraw` 同一套门禁，含 gold-bar、media-slot-harmony 与 t12–t19）。 |
 | `getting-started` | 新 bot 首次对话：问清语言、Drive、期刊与风格参考。用户图之前先过 onboard selftest。 |
@@ -42,16 +43,17 @@ English: a standalone skill pack that traces paper figures 1:1 into editable pur
 | `paper-figure-spatial-ocr-pairing` | 位置、方向、一对一 OCR。不改 t48u 历史 PASS，也不把未配行算成完整。 |
 | `paper-figure-semantic-overlap-exceptions` | 源图科学叠放另账。原测量 FAIL 保留，不写成测得 PASS。 |
 | `paper-figure-unified-delivery` | 显式 `out_A`/`out_B`、原子写入、SHA/CRC。缺 B 不回退 A。远端没有 hash 字段则 UNKNOWN。 |
-| `paper-figure-quality-merge` | 总闸。t12–t32 以 `botdraw` 为准；Runtime 只加载一次。文字 PASS ≠ 边完整 ≠ 方向正确 ≠ 头够大 ≠ 不压字。 |
+| `paper-figure-quality-merge` | 总闸。t12–t34 以 `botdraw` 为准；Runtime 只加载一次。文字 PASS ≠ 边完整 ≠ 板块细节齐 ≠ 箭头够长 ≠ 方向正确 ≠ 头够大 ≠ 不压字。 |
 | `paper-figure-throughput` | t22u/t27u：质量第一；measure-once → build → gate → SBS。历史「一批约 1h」是能力参考，不是死截止。 |
 | `paper-figure-a2d-gold-refine` | t24u–t27u：对照 `gold_bars/owner_a2d_t24u/` 画马卡龙卡片与多层 icon；箭头外观学金标，实现用原生 headEnd。 |
 | `paper-figure-workflow-edges-complete` | t23u/t29u：ORIG 每条边都要在，并记下 `route=ortho\|diag`；悬空短箭 FAIL。 |
 | `paper-figure-gold-bar-calibration` | 跨 bot 精致度主标准：`gold_bars/` 裁切 + checklist。禁散文单独 PASS。 |
 | `paper-figure-fig01-gold-bar` | ConsensusRetNet Fig01 外观金线；Fig02–10 同一标准；UI 对照 gold_bars。 |
 | `paper-figure-full-omml` | 全真可编辑 OMML，且 Fallback 预览要像 ORIG 的 LaTeX。 |
-| `paper-figure-arrow-proportion` | 有向边禁裸三角、巨头与 hairline；头必须肉眼可辨。MSO 交付以原生 PPT `headEnd` 为准（`paper-figure-native-ppt-arrows` + `paper-figure-arrow-proofread`）。 |
-| `paper-figure-arrow-proofread` | t32u 校审：每条箭头方向对齐 ORIG、轴尖朝外、不压字、原生 `cxnSp`+`headEnd`、头够大。 |
-| `paper-figure-native-ppt-arrows` | t19u/t29u/t32u：原生 `a:ln` + `headEnd`/`tailEnd`；正交 L/Z、端点接满；方向对齐 ORIG、不压字、头够大。禁三角拼线。 |
+| `paper-figure-arrow-proportion` | 有向边禁裸三角、巨头、hairline 与无故超短 stub；头必须肉眼可辨，长度须跨 ORIG 空隙。MSO 交付以原生 PPT `headEnd` 为准（`paper-figure-native-ppt-arrows` + `paper-figure-arrow-proofread`）。 |
+| `paper-figure-arrow-proofread` | t32u/t34u 校审：每条箭头方向对齐 ORIG、轴尖朝外、不压字、原生 `cxnSp`+`headEnd`、头够大、长度跨空隙（`arrow_length_ok`）。 |
+| `paper-figure-native-ppt-arrows` | t19u/t29u/t32u/t34u：原生 `a:ln` + `headEnd`/`tailEnd`；正交 L/Z、端点接满；方向对齐 ORIG、不压字、头够大、长度跨空隙。禁三角拼线与超短 stub。 |
+| `paper-figure-panel-block-detail` | t34u：每个 section/branch 按 ORIG 画内部模块（芯片、短说明、嵌套 Inside）；禁止空壳或只精画一支。 |
 | `paper-figure-media-slot-harmony` | t58u：边画边自检叠字与裁半；媒体槽必须完整；优先完整 ORIG 裁切，必要时 AI 局部补槽。 |
 | `paper-figure-scene-ui` | 每图强制精致分层 UI。含 t24u A2D 马卡龙卡片 / 胶囊标题 / 低对比背景；照片位留空。媒体槽完整（t58u）。 |
 | `paper-figure-illustrator-layer-trace` | t126 + t24u：Illustrator 图层临摹 → 纯矢量 A-PPT；icon 多层 path。金标含 `asset_icons_row` 与 `owner_a2d_t24u`。 |
@@ -77,7 +79,7 @@ English: a standalone skill pack that traces paper figures 1:1 into editable pur
 | `vector-ui-overlay-stack` | OCR 叠齐 + 多层矢量 UI；Designer→Drawer→Reviewer→Corrector 逐区过闸。 |
 | `advsci-endnote-polish` | Advanced Science 文献核实、排版、润色与 EndNote（稿件技能，不是插图绘制）。 |
 
-共 45 个技能文件夹，每个里面一份 `SKILL.md`。质量同步的差异与仍未自动化的部分见 [docs/QUALITY_SYNC_GAP_MATRIX.md](docs/QUALITY_SYNC_GAP_MATRIX.md) 与 [docs/QUALITY_SYNC.md](docs/QUALITY_SYNC.md)。
+共 46 个技能文件夹，每个里面一份 `SKILL.md`。质量同步的差异与仍未自动化的部分见 [docs/QUALITY_SYNC_GAP_MATRIX.md](docs/QUALITY_SYNC_GAP_MATRIX.md) 与 [docs/QUALITY_SYNC.md](docs/QUALITY_SYNC.md)。
 
 ## t53u/t54u 金标（gold bar）
 
