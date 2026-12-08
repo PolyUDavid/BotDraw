@@ -24,6 +24,8 @@ env/
 # Generated decks — never commit figure PPTX
 *.pptx
 *.ppt
+# Owner A2D gold exemplars (t24u) are reference decks, not generated output.
+!gold_bars/owner_a2d_t24u/pptx/*.pptx
 
 # OCR gate cache written when FIG_ROOT is the repo
 .ocr_cache/

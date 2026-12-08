@@ -40,6 +40,7 @@ DANIEL_FOLDERS = (
     "paper-figure-native-ppt-arrows",
     "paper-figure-throughput",
     "paper-figure-workflow-edges-complete",
+    "paper-figure-a2d-gold-refine",
 )
 
 DANIEL_FOLDER_FILES = (
@@ -51,6 +52,7 @@ DANIEL_FOLDER_FILES = (
 DANIEL_SHORT = (
     "throughput",
     "workflow-edges-complete",
+    "a2d-gold-refine",
     "native-ppt-arrows",
     "textbox-adapt",
     "chart-label-boxes",
@@ -64,42 +66,21 @@ DANIEL_SHORT_FILES = (
     "skills/paper-figure-quality-merge/SKILL.md",
 )
 
-# Catalog line in botdraw (t23u): copy/training order, not a per-figure ritual.
+# Catalog line in botdraw (t27u): copy/training order, not a per-figure ritual.
+# The published line is abbreviated; these tokens appear in that order.
 CATALOG_ORDER = (
-    "onboard",
-    "botdraw",
     "quality-merge",
     "throughput",
-    "workflow-edges-complete",
-    "data-provenance",
-    "gold-bar",
-    "media-slot",
-    "fig01-gold-bar",
-    "full-omml",
-    "source-symbol",
-    "arrow-proportion",
+    "workflow-edges",
+    "a2d-gold-refine",
     "native-ppt-arrows",
-    "scene-ui",
-    "illustrator-trace",
-    "type-calibration",
-    "text-clearance",
-    "ocr-proportion",
-    "mso-fidelity",
+    "containment",
     "textbox-adapt",
     "chart-label-boxes",
-    "box-containment",
-    "font-proof",
-    "layout-distribution",
-    "semantic-overlap",
-    "spatial-ocr",
-    "layout-gates",
-    "hierarchical",
-    "dense",
-    "indistinguishable",
-    "a-ppt",
-    "b-blender",
-    "unified-delivery",
-    "feedback-to-skill",
+    "ocr-proportion",
+    "mso-fidelity",
+    "illustrator-layer-trace",
+    "scene-ui",
 )
 
 LOAD_ORDER = (
@@ -132,13 +113,12 @@ LOAD_ORDER = (
 )
 
 HARD_STANDARDS = (
-    "OMML",
+    "t27u",
+    "质量好",
     "原生箭头",
-    "工作流边完整",
-    "gold-bar",
-    "illustrator-trace",
-    "t22u",
-    "t23u",
+    "边完整",
+    "a2d-gold-refine",
+    "gold_bars/owner_a2d_t24u",
     "Runtime",
     "Catalog",
 )
@@ -189,7 +169,7 @@ def wiring_errors(root: Path) -> list[str]:
         for slug in DANIEL_SHORT:
             if slug not in text:
                 errors.append(f"{relative} does not reference {slug}")
-    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete"):
+    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete", "paper-figure-a2d-gold-refine"):
         skill = root / "skills" / slug / "SKILL.md"
         if not skill.is_file():
             errors.append(f"missing skills/{slug}/SKILL.md")
@@ -201,7 +181,7 @@ def wiring_errors(root: Path) -> list[str]:
         botdraw_text = _read(root, "skills/botdraw/SKILL.md")
     except FileNotFoundError:
         botdraw_text = ""
-    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete"):
+    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete", "paper-figure-a2d-gold-refine"):
         if slug not in botdraw_text:
             errors.append(f"skills/botdraw/SKILL.md does not reference {slug}")
     for relative in ORDER_FILES:

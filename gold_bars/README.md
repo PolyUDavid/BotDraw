@@ -15,6 +15,7 @@ Each archetype:
 | `axis_arrows_outward` | Fig09 axis tips outward |
 | `type_title_body_caption` | type ladder (with PPT ruler) |
 | `asset_icons_row` | t126 Kevin ORIG asset cards (orig.png + checklist.md; pass_example not frozen) |
+| `owner_a2d_t24u` | t24u owner A-scheme 2D gold (pptx + prev + fbg_ref_crops + meta). Skill `paper-figure-a2d-gold-refine`. |
 
 See skill `paper-figure-gold-bar-calibration`.
 
