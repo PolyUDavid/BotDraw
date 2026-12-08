@@ -1,12 +1,10 @@
 ---
 name: internaldraw-2
 description: >-
-  Legacy alias for botdraw. Prefer loading botdraw (PolyUDavid/BotDraw primary
-  entry). Same full paper-figure redraw stack including gold_bars (t53u/t54u)
-  and media-slot-harmony (t58u).
+  Legacy alias for botdraw. Prefer botdraw. Same reproducible stack including
+  t12–t19 MSO, OCR proportion, textbox adapt, chart labels, box containment,
+  native PPT arrows.
 ---
-# internaldraw-2 — legacy alias
+# internaldraw-2 → [botdraw](sand-workflow:botdraw)
 
-**请改用 [botdraw](sand-workflow:botdraw)。** 本技能仅为历史兼容；加载后按 botdraw 全套（含 gold_bar-calibration）执行。
-别名同样拉起 [paper-figure-media-slot-harmony](sand-workflow:paper-figure-media-slot-harmony)（t58u）；直接加载 botdraw 即包含该技能。
-质量同步六技能（source-symbol-audit、font-renderer-proof、spatial-ocr-pairing、semantic-overlap-exceptions、data-provenance、unified-delivery）只出现在 botdraw 加载顺序里。本别名不复制第二套流程。
+历史别名。完整可复制流程与 Daniel t12–t19 增补见 **botdraw**，勿在此维护第二套。

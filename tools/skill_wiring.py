@@ -14,9 +14,9 @@ NEW_SKILLS = (
 )
 
 # Presence, not order. README's folder table is alphabetical.
+# botdraw's Catalog uses short names, so full slugs are checked on the docs
+# a new environment still reads, not on the runtime entry itself.
 PRESENCE_FILES = (
-    "skills/botdraw/SKILL.md",
-    "skills/paper-figure-quality-merge/SKILL.md",
     "skills/paper-figure-onboard-selftest/SKILL.md",
     "README.md",
     "INSTALL.md",
@@ -24,12 +24,63 @@ PRESENCE_FILES = (
     "docs/OVERVIEW.md",
 )
 
-# These documents are the load path a new environment actually follows.
+# Docs that still publish the numbered full-slug load path.
 ORDER_FILES = (
-    "skills/botdraw/SKILL.md",
-    "skills/paper-figure-quality-merge/SKILL.md",
     "docs/MASTER_PROMPT_zh.md",
     "docs/OVERVIEW.md",
+)
+
+# Folder names listed for install. botdraw/quality-merge use the short forms.
+DANIEL_FOLDERS = (
+    "paper-figure-mso-pptx-fidelity",
+    "paper-figure-ocr-proportion-layout",
+    "paper-figure-textbox-adapt",
+    "paper-figure-chart-label-boxes",
+    "paper-figure-box-containment",
+    "paper-figure-native-ppt-arrows",
+    "paper-figure-throughput",
+    "paper-figure-workflow-edges-complete",
+    "paper-figure-a2d-gold-refine",
+)
+
+DANIEL_FOLDER_FILES = (
+    "README.md",
+    "INSTALL.md",
+)
+
+# Short names shared by the locked runtime entry and the quality-merge summary.
+DANIEL_SHORT = (
+    "throughput",
+    "workflow-edges-complete",
+    "a2d-gold-refine",
+    "native-ppt-arrows",
+    "textbox-adapt",
+    "chart-label-boxes",
+    "ocr-proportion",
+    "mso-fidelity",
+    "containment",
+)
+
+DANIEL_SHORT_FILES = (
+    "skills/botdraw/SKILL.md",
+    "skills/paper-figure-quality-merge/SKILL.md",
+)
+
+# Catalog line in botdraw (t27u): copy/training order, not a per-figure ritual.
+# The published line is abbreviated; these tokens appear in that order.
+CATALOG_ORDER = (
+    "quality-merge",
+    "throughput",
+    "workflow-edges",
+    "a2d-gold-refine",
+    "native-ppt-arrows",
+    "containment",
+    "textbox-adapt",
+    "chart-label-boxes",
+    "ocr-proportion",
+    "mso-fidelity",
+    "illustrator-layer-trace",
+    "scene-ui",
 )
 
 LOAD_ORDER = (
@@ -62,10 +113,16 @@ LOAD_ORDER = (
 )
 
 HARD_STANDARDS = (
-    "真 OMML",
-    "小尾巴",
-    "gold_bars",
-    "paper-figure-illustrator-layer-trace",
+    "t27u",
+    "t29u",
+    "质量好",
+    "正交弯折",
+    "端点接满",
+    "边完整",
+    "a2d-gold-refine",
+    "gold_bars/owner_a2d_t24u",
+    "Runtime",
+    "Catalog",
 )
 
 
@@ -96,6 +153,39 @@ def wiring_errors(root: Path) -> list[str]:
         for slug in NEW_SKILLS:
             if slug not in text:
                 errors.append(f"{relative} does not reference {slug}")
+    for relative in DANIEL_FOLDER_FILES:
+        try:
+            text = _read(root, relative)
+        except FileNotFoundError:
+            errors.append(f"missing {relative}")
+            continue
+        for slug in DANIEL_FOLDERS:
+            if slug not in text:
+                errors.append(f"{relative} does not reference {slug}")
+    for relative in DANIEL_SHORT_FILES:
+        try:
+            text = _read(root, relative)
+        except FileNotFoundError:
+            errors.append(f"missing {relative}")
+            continue
+        for slug in DANIEL_SHORT:
+            if slug not in text:
+                errors.append(f"{relative} does not reference {slug}")
+    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete", "paper-figure-a2d-gold-refine"):
+        skill = root / "skills" / slug / "SKILL.md"
+        if not skill.is_file():
+            errors.append(f"missing skills/{slug}/SKILL.md")
+            continue
+        front = skill.read_text(encoding="utf-8").split("---", 2)[1]
+        if f"name: {slug}" not in front:
+            errors.append(f"frontmatter name mismatch for {slug}")
+    try:
+        botdraw_text = _read(root, "skills/botdraw/SKILL.md")
+    except FileNotFoundError:
+        botdraw_text = ""
+    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete", "paper-figure-a2d-gold-refine"):
+        if slug not in botdraw_text:
+            errors.append(f"skills/botdraw/SKILL.md does not reference {slug}")
     for relative in ORDER_FILES:
         try:
             text = _read(root, relative)
@@ -121,6 +211,18 @@ def wiring_errors(root: Path) -> list[str]:
     for needle in HARD_STANDARDS:
         if needle not in botdraw:
             errors.append(f"botdraw lost hard standard {needle}")
+    catalog_at = botdraw.find("## Catalog")
+    if catalog_at < 0:
+        errors.append("skills/botdraw/SKILL.md missing Catalog")
+    else:
+        haystack = botdraw[catalog_at:]
+        cursor = -1
+        for slug in CATALOG_ORDER:
+            found = haystack.find(slug, cursor + 1)
+            if found < 0:
+                errors.append(f"skills/botdraw/SKILL.md lost catalog slug {slug}")
+                break
+            cursor = found
     gates2 = root / "skills" / "paper-figure-layout-gates-2" / "SKILL.md"
     if gates2.is_file():
         front = gates2.read_text(encoding="utf-8").split("---", 2)[1]

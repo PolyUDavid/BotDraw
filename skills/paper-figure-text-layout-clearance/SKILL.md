@@ -4,12 +4,14 @@ description: >-
   Use when paper-figure text overlaps, graphics overlap, overflows boxes, or
   crowds arrows/icons: OCR text–text gate, shape clearance, whole-block boxes,
   padding, wrap before shrink, z-order; self-check each region while drawing
-  (t58u).
+  (t58u). Also when MS Office shows piled text that LO missed — load
+  paper-figure-mso-pptx-fidelity (t12u).
 ---
 # Paper figure text + graphic layout clearance
 
 ## Principle
 Measured slots first. **叠字 and 叠图 are hard FAIL.** OCR gate PASS 仍须目视（t58u：门禁可假阴性）。
+**t12u：** 主人用 **Microsoft PowerPoint** 打开时字跌在一起 / 比例压扁 / 显示不全 = FAIL，即使 LO 门禁绿。详见 [paper-figure-mso-pptx-fidelity](sand-workflow:paper-figure-mso-pptx-fidelity)。
 
 ## Self-check while drawing（t58u）
 每区落笔后立刻查叠字/骑边/出框；发现即改，禁止整页攒着修。
@@ -24,6 +26,7 @@ Office check-overlap alone **not enough**.
 
 ## Whole-block text
 One box per content block；禁一行一 shape；math = 真 OMML。
+侧注（Frozen Backbone、Inverse Head 说明）必须有 **独立量测列**，禁止漂在 Dual / Cross-Gating 墨迹上（Fig02 t12u）。
 
 ## Clearance
 1. Box padding ≥2–4 px ink inside border
@@ -32,9 +35,10 @@ One box per content block；禁一行一 shape；math = 真 OMML。
 4. text–arrow ≥1.5× shaft
 5. Panel letters / titles **不得压** 截图标题条或媒体（ED）
 6. Z-order: fill → chrome → pics → arrows → text/OMML
+7. Chart 数字标签 **禁止数字中间折行**（`0.` 与 `54` 分两行 = FAIL）
 
 ## If still overlaps
-Widen frame → wrap → role-group shrink → re-gate + 目视 SBS。
+Widen frame → wrap → role-group shrink → re-gate + 目视 SBS + **PowerPoint 打开抽查**。
 
 ## Quality sync — ink, not the padded box
 An OCR or padded AABB can intersect while the ink still has a visible gap. The reverse is also true: text can exist and still be cut, covered, or broken. Do not treat “the string was recognized” as clearance.
