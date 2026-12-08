@@ -28,5 +28,8 @@ After `STOP_SAME_CLASS: Inside_RWKV_chip_caption_pile`, do **not** micro-nudge c
 ## NN / heatmap / callout / whitespace (Daniel t40u)
 Fig01 also loads [paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout). PASS needs `nn_schematic_ok`, `heatmap_grade_ok`, `arrow_referent_ok`, and `whitespace_ok`. Checklist: `gold_bars/fig01_nn_heatmap_arrow_whitespace_t40u/checklist.md` (checklist only; no owner screenshots).
 
+## NN line, cars, loom tails, heatmap, Panel B arrows, proportions (Daniel t41u–t43u)
+Same skill plus [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1). PASS also needs `nn_line_weight_ok`, `cars_1to1_ok`, `arrow_loom_tail_ok`, `heatmap_orig_match_ok`, `validation_panel_ok`, `panel_b_arrows_1to1_ok`, and `proportion_measure_ok`. Panel B backbone arrows are a measure-once edge inventory drawn with workflow-edges-complete, native-ppt-arrows, and arrow-proofread. Proportions come from `diag/<fig>_ocr_proportion.json` and `diag/<fig>_ocr_layout.json` (or an equivalent measure JSON) before PASS. Checklist: `gold_bars/fig01_nn_line_arrow_car_heatmap_t41u/checklist.md` (checklist only; no owner screenshots; do not commit a large orig.png).
+
 ## General
 Clearance, full OMML, arrow+tail, layered ORIG-grade UI for all panels. See botdraw locked stack (t12u MSO + t13u OCR proportion).

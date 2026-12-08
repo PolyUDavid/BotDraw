@@ -1,8 +1,9 @@
 ---
 name: paper-figure-workflow-edges-complete
 description: >-
-  Use when paper-figure redraw is missing arrows/edges (t23u) or uses ugly
-  diagonals / floating stubs (t29u). Measure ORIG edges+routes once; native PPT
+  Use when paper-figure redraw is missing arrows/edges (t23u), uses ugly
+  diagonals / floating stubs (t29u), or Panel B neural/model-backbone arrows
+  are not a 1:1 trace (t42u). Measure ORIG edges+routes once; native PPT
   ortho connectors in one pass. Locked into botdraw.
 ---
 # paper-figure-workflow-edges-complete（Daniel t23u · t29u）
@@ -22,5 +23,9 @@ description: >-
 - Inverse / Cross-Gating 用斜线而 ORIG 是弯折 → FAIL（t29u）
 - 箭头头尾碰不到色块边 → FAIL
 
+## Panel B 骨干箭头（t42u）
+Panel B 里每一条神经/模型骨干架构箭头都要 1:1 临摹 ORIG，不是抽样。边清单仍只量一次，写入 `diag/<fig>_workflow_edges.json`，`panel` 标出 Panel B，并带 `head` 与 `tail`。落笔走本技能 + [native-ppt-arrows](sand-workflow:paper-figure-native-ppt-arrows) + [arrow-proofread](sand-workflow:paper-figure-arrow-proofread)。门禁 `panel_b_arrows_1to1_ok`，见 [paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout)。缺一条、方向反、头尾不在 ORIG 同一端点 = FAIL。
+
 ## 反馈
 `user_feedback_*/t29u_ortho_arrows_text/` → 本技能 + native-ppt-arrows + botdraw。
+`user_feedback_*/t42u_panel_b_arrows_1to1/` → Panel B 边清单。

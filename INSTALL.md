@@ -36,6 +36,7 @@ FIG_ROOT=<onboard_root> python tools/layout_type_shape_gate.py A OnboardDemo
 - **t32u：** `paper-figure-arrow-proofread`。校审方向对齐 ORIG、轴尖朝外、不压字、原生头够大。见 `gold_bars/owner_a2d_t24u/meta/T32U_ARROW_PROOFREAD.md`。
 - **t34u：** `paper-figure-panel-block-detail`。每个 section/branch 按 ORIG 画内部模块，禁止空壳；箭头长度必须跨空隙，禁止无故超短 stub。见 `gold_bars/owner_a2d_t24u/meta/T34U_BLOCK_DETAIL_ARROW_LEN.md`。
 - **t40u：** `paper-figure-nn-heatmap-layout`。神经网络必须是 ORIG 全拓扑，禁止空壳；热图须达 Blender Cycles 级或同等；标注箭头尖扎同一物理参照，并校比例与对齐；密图面板禁止大块死白。门禁 `nn_schematic_ok`、`heatmap_grade_ok`、`arrow_referent_ok`、`whitespace_ok`。清单 `gold_bars/fig01_nn_heatmap_arrow_whitespace_t40u/checklist.md`。
+- **t41u–t43u：** `paper-figure-nn-heatmap-layout` 与 `paper-figure-forbid-reuse-1to1`。ORIG 细 NN 网格（禁粗线）；两车各自 1:1；RTD/温度计箭头尾接入电池线束；热图构图含 `T(x,y,z,t)`，ORIG 近正交则不另加倾斜；Validation Comparison 边框清楚。禁止复用，串行 1:1，尖和尾都量，一次确认一张图。Panel B 整张神经/模型骨干箭头 1:1（边清单只量一次，再走 workflow-edges-complete、native-ppt-arrows、arrow-proofread）。先量准再 px→PPT 1:1；PASS 前须有 `diag/<fig>_ocr_proportion.json` 与 `diag/<fig>_ocr_layout.json`（或同等量测 JSON）。门禁 `nn_line_weight_ok`、`cars_1to1_ok`、`arrow_loom_tail_ok`、`heatmap_orig_match_ok`、`validation_panel_ok`、`panel_b_arrows_1to1_ok`、`proportion_measure_ok`。清单 `gold_bars/fig01_nn_line_arrow_car_heatmap_t41u/checklist.md`。Runtime 仍只加载 `botdraw` 一次。
 - **t24u–t27u：** `paper-figure-a2d-gold-refine`。质量第一（t27u）。金标 `gold_bars/owner_a2d_t24u/`。箭头外观像小三角，实现用原生 `headEnd`。
 
 ## 新 bot：自检预调试
@@ -88,7 +89,7 @@ python3 tools/spatial_ocr_pairing.py --source qa/src_boxes.json --redraw qa/redr
 python3 tools/quality_sync.py font-evidence --pdf path/to/exported.pdf
 ```
 
-## 要拷贝的技能文件夹（47）
+## 要拷贝的技能文件夹（48）
 
 - `a-ppt`
 - `advsci-endnote-polish`
@@ -108,6 +109,7 @@ python3 tools/quality_sync.py font-evidence --pdf path/to/exported.pdf
 - `paper-figure-feedback-to-skill`
 - `paper-figure-font-renderer-proof`
 - `paper-figure-fig01-gold-bar`
+- `paper-figure-forbid-reuse-1to1`
 - `paper-figure-full-omml`
 - `paper-figure-gold-bar-calibration`
 - `paper-figure-hierarchical-measure`
