@@ -1,23 +1,26 @@
 ---
 name: paper-figure-native-ppt-arrows
 description: >-
-  Use when paper-figure connectors must be real PowerPoint arrows (a:ln +
-  headEnd/tailEnd, ban triangle+line). Prefer ORIG-style orthogonal/elbow
-  routes; ends must touch targets (t29u). Pair with workflow-edges-complete.
+  Native PPT arrows (cxnSp+headEnd); t29u ortho+touch; t32u direction vs ORIG,
+  no text overlap, visible head size. Pair with arrow-proofread and
+  workflow-edges-complete.
 ---
-# paper-figure-native-ppt-arrows（t19u · t23u · t29u）
+# paper-figure-native-ppt-arrows（t19u · t23u · t29u · t32u）
 
 ## 形态
-只用 `cxnSp` / 连接线：`a:ln` + `headEnd`/`tailEnd` + 需要时 `prstDash`。**禁止** 三角形 shape + 线段假箭头。
+只用 `cxnSp`/`a:ln` + `headEnd`/`tailEnd`（+ `prstDash`）。**禁止** 三角 shape + 线段。
 
-## 走线（t29u · Daniel）
-- **优先正交弯折**（L / Z / bus-merge）：水平+竖直段，圆角折，跟 ORIG 一样美观。
-- **尽量少斜线**；仅当 ORIG 本身是短斜/放射且无法正交时才保留斜线，并记入 `workflow_edges.json`。
-- **端点必须接到目标**：箭头头/尾贴到形状边；禁止悬空短箭、接不到块的 stub。
-- 折线用 PPT 连接线折点 / 肘形（或等价多段 cxn），外观学金标小三角头，实现仍原生 headEnd。
+## 走线（t29u）
+优先正交 L/Z/bus；少斜线；端点贴目标边。
 
-## 与完整性
-本技能管「怎么画箭头」。是否漏边见 [paper-figure-workflow-edges-complete](sand-workflow:paper-figure-workflow-edges-complete)：先 `workflow_edges.json`（含 route=ortho|diag + touch 检查），再一次落盘全部 native 箭头。
+## 方向 · 压字 · 大小（t32u）
+- **方向**必须与 ORIG 一致（边清单 `from→to`）；疑似反了先对照 ORIG 再画。
+- **不得压字**：改道或抬 z-order；禁止箭头穿过标签。
+- **头要大到看得见**：`headEnd` type=triangle（或合适类型）+ 足够 `w`/`len`；对照 ORIG 与 [arrow-proportion](sand-workflow:paper-figure-arrow-proportion)。金标外观小三角 ≈3–4pt 起，FBG 大图可按比例略放大，禁 hairline。
+- **轴尖**另见 [layout-gates](sand-workflow:paper-figure-layout-gates) 朝外 poly tip，勿用翻转让 headEnd 朝里。
+
+## 完整性
+边清单 → 一次落盘；交付前跑 [arrow-proofread](sand-workflow:paper-figure-arrow-proofread)。
 
 ## 门禁
-`qa/<fig>_native_arrow_gate.json`：无 fake triangle；有向边均有 headEnd；`orthogonal_preferred` / `no_floating_stubs`；另跑 workflow_edges_gate。视觉 SBS 不过不算 PASS。
+`qa/<fig>_native_arrow_gate.json` + `qa/<fig>_arrow_proofread.json`。视觉 SBS 不过不算 PASS。

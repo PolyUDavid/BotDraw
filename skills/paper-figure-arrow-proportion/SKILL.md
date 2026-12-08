@@ -1,25 +1,19 @@
 ---
 name: paper-figure-arrow-proportion
 description: >-
-  Use when redrawing paper-figure A-PPT connectors: ban triangle-only /
-  triangle+line fakes; prefer native PPT a:ln headEnd (Daniel t19u); enforce
-  balanced head/tail clarity and gate before PASS.
+  Use when paper-figure arrow heads are too small, hairline, or unclear (t32u)
+  or faked with triangle shapes (t19u). Enforce visible native headEnd size vs
+  ORIG.
 ---
-# Paper figure arrow proportion + native PPT (t19u)
+# paper-figure-arrow-proportion（t19u · t32u）
 
-**Daniel t19u：** 交付箭头 = **PPT 原生线箭头**（见 [paper-figure-native-ppt-arrows](sand-workflow:paper-figure-native-ppt-arrows)）。禁止三角形 shape 加线。
+交付箭头 = 原生 `a:ln` + `headEnd`/`tailEnd`。见 [native-ppt-arrows](sand-workflow:paper-figure-native-ppt-arrows) + [arrow-proofread](sand-workflow:paper-figure-arrow-proofread)。
 
-Companion: [botdraw](sand-workflow:botdraw), [paper-figure-quality-merge](sand-workflow:paper-figure-quality-merge).
-
-## Gold
-- MSO：`a:ln` + `a:headEnd`/`a:tailEnd` on `cxnSp` or line；dash 用 `prstDash`；头清晰、线可见。
-- 比例：`head` 与 `w` 协调，禁裸三角、巨三角、hairline。
-- 方向对齐 ORIG。
+## 比例（t32u）
+- 头相对线宽协调；**必须肉眼可辨**（SBS 缩略图也能看出朝向）。
+- 禁：裸三角 shape、巨三角挡字、hairline 几乎看不见的 tip。
+- 流程线约 0.5–0.75 pt 时，head `w`/`len` 按 ORIG 标定，宁可略大不可过小。
+- 方向对齐 ORIG；反了 = FAIL。
 
 ## Hard bans
-1. 三角 shape + 线段拼箭头
-2. 有向边无 headEnd
-3. 箭头不明显或方向反
-
-## Gates
-`qa/<fig>_native_arrow_gate.json` + 目视 SBS。详见 native-ppt-arrows。
+三角拼线 · 无 tip 有向边 · 头不可见 · 方向反 · 压字

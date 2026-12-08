@@ -38,6 +38,7 @@ DANIEL_FOLDERS = (
     "paper-figure-chart-label-boxes",
     "paper-figure-box-containment",
     "paper-figure-native-ppt-arrows",
+    "paper-figure-arrow-proofread",
     "paper-figure-throughput",
     "paper-figure-workflow-edges-complete",
     "paper-figure-a2d-gold-refine",
@@ -54,6 +55,7 @@ DANIEL_SHORT = (
     "workflow-edges-complete",
     "a2d-gold-refine",
     "native-ppt-arrows",
+    "arrow-proofread",
     "textbox-adapt",
     "chart-label-boxes",
     "ocr-proportion",
@@ -66,14 +68,17 @@ DANIEL_SHORT_FILES = (
     "skills/paper-figure-quality-merge/SKILL.md",
 )
 
-# Catalog line in botdraw (t27u): copy/training order, not a per-figure ritual.
+# Catalog line in botdraw (t27u/t32u): copy/training order, not a per-figure ritual.
 # The published line is abbreviated; these tokens appear in that order.
 CATALOG_ORDER = (
     "quality-merge",
     "throughput",
     "workflow-edges",
-    "a2d-gold-refine",
     "native-ppt-arrows",
+    "arrow-proofread",
+    "arrow-proportion",
+    "layout-gates",
+    "a2d-gold-refine",
     "containment",
     "textbox-adapt",
     "chart-label-boxes",
@@ -171,7 +176,7 @@ def wiring_errors(root: Path) -> list[str]:
         for slug in DANIEL_SHORT:
             if slug not in text:
                 errors.append(f"{relative} does not reference {slug}")
-    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete", "paper-figure-a2d-gold-refine"):
+    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete", "paper-figure-a2d-gold-refine", "paper-figure-arrow-proofread"):
         skill = root / "skills" / slug / "SKILL.md"
         if not skill.is_file():
             errors.append(f"missing skills/{slug}/SKILL.md")
@@ -183,7 +188,7 @@ def wiring_errors(root: Path) -> list[str]:
         botdraw_text = _read(root, "skills/botdraw/SKILL.md")
     except FileNotFoundError:
         botdraw_text = ""
-    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete", "paper-figure-a2d-gold-refine"):
+    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete", "paper-figure-a2d-gold-refine", "paper-figure-arrow-proofread"):
         if slug not in botdraw_text:
             errors.append(f"skills/botdraw/SKILL.md does not reference {slug}")
     for relative in ORDER_FILES:
