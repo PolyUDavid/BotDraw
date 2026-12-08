@@ -7,7 +7,10 @@ description: >-
   arrows 1:1 from a measure-once edge inventory, measure ORIG proportions
   before drawing px→PPT 1:1, match arrow bends, layer stack, and font roles,
   and lock visual harmony to paper-figure-visual-layout-harmony (t45u).
-  t46u, Fig01 t48u, and Daniel t49u locks point at paper-figure-nn-heatmap-layout.
+  t46u, Fig01 t48u, Daniel t49u, and t51u chassis_callout_tip_ok locks point at
+  paper-figure-nn-heatmap-layout. Panel A RTD / multi-point T / sparse ε
+  tips land on measured sensor or fibre loci, with tip centroids in the
+  measure JSON.
   t47u locks the Elastic-strain T-junction and Recommended-card versus OMML
   clearance. Daniel t49u also requires a clean one-stem Recommended fork
   (recommended_fork_clean_ok) without replacing t47u. Gates
@@ -23,7 +26,7 @@ description: >-
 
 **失败类：** 拿上一张图或上一轮重绘当底复用；多图并行套同一模板；只量箭头尖不量尾；一张图还没确认就批量宣称 PASS；Panel B 骨干箭头没有整张 1:1；没量准就按感觉画比例；箭头弯折不跟 ORIG；层叠在一起（Q-FLN 与分支标题、ε 压进 Closure、Cross-Gating 头堆成一摞、字穿箭头）；同角色的 Q 与 ε 字号不一，或拥挤标签没调开。Daniel t49u 再加：Recommended 分叉多出中杠或侧边箭头，读成 recommendation↔recommendation。
 
-Fig01 的线宽、双车、线束尾、热图和 Validation 边框见 [paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout)。清单 `gold_bars/fig01_nn_line_arrow_car_heatmap_t41u/checklist.md`。弯折、叠层、字号清单 `gold_bars/fig01_arrow_bend_overlap_font_t44u/checklist.md`（只 checklist，不提交大体积 orig.png）。比例与间隙的不和谐（Fourier 堆叠、FBG 字压点、Guardian NN 过大、Validation 卡片吃标题）归 [paper-figure-visual-layout-harmony](sand-workflow:paper-figure-visual-layout-harmony)。清单 `gold_bars/fig01_visual_layout_harmony_t45u/checklist.md`。t46u 留白与硬件箭头、Fig01 t48u 热图循序渐进、Daniel t49u 箭头/热图色块/Panel C 的阈值也在 nn-heatmap-layout。清单 `gold_bars/fig01_nn_whitespace_arrow_t46u/README.md`、`gold_bars/fig01_heatmap_progressive_t48u/README.md`、`gold_bars/fig01_t49u_arrow_heatmap_panelc/README.md`。t47u 分叉清单 `gold_bars/fig01_panel_b_branch_arrows_t47u/README.md`。第 1 条禁止复用（擦掉重画，不贴上一张）不因 t46u–t49u 改写。
+Fig01 的线宽、双车、线束尾、热图和 Validation 边框见 [paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout)。清单 `gold_bars/fig01_nn_line_arrow_car_heatmap_t41u/checklist.md`。弯折、叠层、字号清单 `gold_bars/fig01_arrow_bend_overlap_font_t44u/checklist.md`（只 checklist，不提交大体积 orig.png）。比例与间隙的不和谐（Fourier 堆叠、FBG 字压点、Guardian NN 过大、Validation 卡片吃标题）归 [paper-figure-visual-layout-harmony](sand-workflow:paper-figure-visual-layout-harmony)。清单 `gold_bars/fig01_visual_layout_harmony_t45u/checklist.md`。t46u 留白与硬件箭头、Fig01 t48u 热图循序渐进、Daniel t49u 箭头/热图色块/Panel C、t51u Panel A 尖点的阈值也在 nn-heatmap-layout。清单 `gold_bars/fig01_nn_whitespace_arrow_t46u/README.md`、`gold_bars/fig01_heatmap_progressive_t48u/README.md`、`gold_bars/fig01_t49u_arrow_heatmap_panelc/README.md`、`gold_bars/fig01_chassis_callout_tips_t51u/README.md`。t47u 分叉清单 `gold_bars/fig01_panel_b_branch_arrows_t47u/README.md`。Daniel t50u 的版式理论在 [paper-figure-scientific-layout-theory](sand-workflow:paper-figure-scientific-layout-theory)，不在这里另写阈值。第 1 条禁止复用（擦掉重画，不贴上一张）不因 t46u–t49u 或 t51u 改写。
 
 ## 硬合同（t37u–t41u）
 1. **禁止复用。** 每张图只从该图自己的 ORIG 临摹。禁止把上一张 Fig、上一轮 PPTX、或「差不多」的车 / 网络 / 热图贴过来改名。可以沿用金标的分层画法，几何、朝向、线宽、标签必须重新量。复用上一张的测量当这一张 = FAIL。
@@ -87,9 +90,13 @@ Fig01 的线宽、双车、线束尾、热图和 Validation 边框见 [paper-fig
     - Chassis 到右侧面板的三支箭头不叠在一起。
 18. **第 1 条不改。** 擦掉重画，不贴上一张。茎、折线、色块、盒子和箭头都从这一张 ORIG 重测。贴上一张图或上一轮 PPTX = 复用 = FAIL。不重建已有的图来证明这条。Runtime 仍只加载 [botdraw](sand-workflow:botdraw) 一次。
 
+## 硬合同（t51u）
+19. **Panel A 尖点锁到 nn-heatmap（不在这里另写一套阈值）。** PASS 前 `qa/<fig>_nn_heatmap_layout.json` 里 `chassis_callout_tip_ok` 为 true。Panel A 的 RTD、多点 T、稀疏 ε，尖落在这一张 ORIG 量到的传感器或光纤点上，不落在含糊的表面。尖心质心清单是 `diag/<fig>_chassis_callout_tips.json`，并且该路径在 `measure_json[]` 里。规则只以 [paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout) 为准。清单 `gold_bars/fig01_chassis_callout_tips_t51u/README.md`。t40u `arrow_referent_ok`、t41u `arrow_loom_tail_ok`、t46u `panel_b_hardware_arrows_ok`、Daniel t49u 的 `panel_c_rtd_box_ok` 与 `chassis_triple_arrow_ok` 仍然要为 true。贴上一轮的尖心坐标 = 复用 = FAIL。
+20. **第 1 条不改。** t51u 的尖点从这一张 ORIG 重测。不重建图。Runtime 仍只加载 [botdraw](sand-workflow:botdraw) 一次。Daniel t50u 的 `layout_theory_ok` 在 `qa/<fig>_scientific_layout_theory.json`，规则在 [paper-figure-scientific-layout-theory](sand-workflow:paper-figure-scientific-layout-theory)，本文件不另写 ±10%。
+
 ## 门禁
 `qa/<fig>_forbid_reuse_1to1.json`：`no_reuse_ok`, `serial_1to1_ok`, `tip_tail_measured_ok`, `one_fig_confirm_ok`, `panel_b_arrows_1to1_ok`, `proportion_measure_ok`, `arrow_bend_match_ok`, `layer_overlap_ok`, `font_role_ok`, `panel_b_branch_arrows_ok`, `recommended_card_text_clearance_ok`, `measure_json[]`, `sbs_regions[]`, `failing_ids[]`, `pass`。
-任一项 false，或 `sbs_regions[]` 缺 bend / overlap / font → 不得宣称该图 PASS，不得开始下一张。t47u 另要求 Elastic-strain 分叉与 Recommended 标签的 SBS（`kind`: `elastic_strain_branch` | `recommended_omml`）。Fig01 同时要求 `qa/<fig>_nn_heatmap_layout.json` 里 `panel_b_arrows_1to1_ok`、`proportion_measure_ok`、`arrow_bend_match_ok`、`layer_overlap_ok`、`font_role_ok` 为 true，t46u 六项与 t48u 的 `fbg_input_topology_ok`、`heatmap_progressive_ok`、`validation_inter_heatmap_arrows_ok` 也为 true，Daniel t49u 的七项（`recommended_fork_clean_ok`、`polyline_text_clearance_ok`、`heatmap_ppt_blocks_ok`、`guardian_nn_vertical_ok`、`validation_bullet_layout_ok`、`panel_c_rtd_box_ok`、`chassis_triple_arrow_ok`）也为 true。t45u 另要求 `qa/<fig>_visual_layout_harmony.json` 的五项和谐门禁以及 `whitespace_ratio_ok`、`sibling_edge_ok` 都为 true。
+任一项 false，或 `sbs_regions[]` 缺 bend / overlap / font → 不得宣称该图 PASS，不得开始下一张。t47u 另要求 Elastic-strain 分叉与 Recommended 标签的 SBS（`kind`: `elastic_strain_branch` | `recommended_omml`）。Fig01 同时要求 `qa/<fig>_nn_heatmap_layout.json` 里 `panel_b_arrows_1to1_ok`、`proportion_measure_ok`、`arrow_bend_match_ok`、`layer_overlap_ok`、`font_role_ok` 为 true，t46u 六项与 t48u 的 `fbg_input_topology_ok`、`heatmap_progressive_ok`、`validation_inter_heatmap_arrows_ok` 也为 true，Daniel t49u 的七项（`recommended_fork_clean_ok`、`polyline_text_clearance_ok`、`heatmap_ppt_blocks_ok`、`guardian_nn_vertical_ok`、`validation_bullet_layout_ok`、`panel_c_rtd_box_ok`、`chassis_triple_arrow_ok`）也为 true，t51u 的 `chassis_callout_tip_ok` 也为 true，且尖心质心清单在 `measure_json[]`。t45u 另要求 `qa/<fig>_visual_layout_harmony.json` 的五项和谐门禁以及 `whitespace_ratio_ok`、`sibling_edge_ok`、`sibling_panel_scale_ok` 都为 true。t50u 另要求 `qa/<fig>_scientific_layout_theory.json` 的 `layout_theory_ok` 为 true。
 
 ## 反馈
 `user_feedback_*/t37u_t41u_forbid_reuse_1to1/` → 复用、串行、尖尾、单图确认。
@@ -101,3 +108,4 @@ Fig01 的线宽、双车、线束尾、热图和 Validation 边框见 [paper-fig
 `user_feedback_*/t47u_panel_b_branch_arrows/` → Elastic-strain 竖茎、T 杠、三个头，以及 Recommended 标签与 OMML。清单 `gold_bars/fig01_panel_b_branch_arrows_t47u/README.md`。
 `user_feedback_*/t48u_heatmap_progressive/` → FBG 输入与两组热图。阈值在 nn-heatmap-layout。清单 `gold_bars/fig01_heatmap_progressive_t48u/README.md`。Kevin OCR t48u 仍走 `ocr_font_overlap`，不在这里改。
 `user_feedback_*/t49u_arrow_heatmap_panelc/` → Recommended 干净分叉、折线不压字、PPT 色块、Panel C、Chassis 三支箭头。阈值在 nn-heatmap-layout。清单 `gold_bars/fig01_t49u_arrow_heatmap_panelc/README.md`。Kevin layout t49u 仍走 `layout_type_shape`，不在这里改。第 1 条不改。
+`user_feedback_*/t51u_chassis_callout_tips/` → Panel A 尖点。阈值在 nn-heatmap-layout。清单 `gold_bars/fig01_chassis_callout_tips_t51u/README.md`。第 1 条不改。不重建图。

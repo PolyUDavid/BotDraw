@@ -43,6 +43,8 @@ FIG_ROOT=<onboard_root> python tools/layout_type_shape_gate.py A OnboardDemo
 - **t47u：** `paper-figure-forbid-reuse-1to1`。Elastic strain → 竖茎 → 水平 T 杠 → 三个头进入 Recommended 的 block depth、order depth、ECTM head。Recommended 标签不压 OMML。门禁 `panel_b_branch_arrows_ok`、`recommended_card_text_clearance_ok`。说明 `gold_bars/fig01_panel_b_branch_arrows_t47u/README.md`。禁止复用的规则不改。Runtime 仍只加载 `botdraw` 一次。
 - **Daniel t48u：** `paper-figure-nn-heatmap-layout`，并由 `paper-figure-forbid-reuse-1to1` 锁住。FBG/Guardian Input 稀疏 Δλ(t) 与虚线引线跟 ORIG；Output T→ε→q̇ 与 Validation Ref→Pred→Err 都循序渐进，禁止复制粘贴。第二组原生箭头仍是 t46u。门禁 `fbg_input_topology_ok`、`heatmap_progressive_ok`。说明 `gold_bars/fig01_heatmap_progressive_t48u/README.md`。这不是 Kevin 的 OCR 叠字 t48u。Runtime 仍只加载 `botdraw` 一次。
 - **Daniel t49u：** `paper-figure-nn-heatmap-layout`，并由 `paper-figure-forbid-reuse-1to1` 锁住。`paper-figure-visual-layout-harmony` 只引用，不另写阈值。Recommended 一根茎到三张卡片，禁止中杠/侧边多余箭头（t47u 三头仍有效）。Inverse Head→ECTM / Q_rev / ε_pl 不压字。热图为 PPT 分层二维色块，颗粒可选，两组仍循序渐进。Guardian NN 与 FBG input 在画框下部。Validation 子弹更大、更紧、留白更少。Panel C 车下独立 RTD/温度计盒子。Chassis 到右侧面板的三支箭头不叠。门禁 `recommended_fork_clean_ok`、`polyline_text_clearance_ok`、`heatmap_ppt_blocks_ok`、`guardian_nn_vertical_ok`、`validation_bullet_layout_ok`、`panel_c_rtd_box_ok`、`chassis_triple_arrow_ok`。说明 `gold_bars/fig01_t49u_arrow_heatmap_panelc/README.md`。这不是 Kevin 的同类型字号与叠图 t49u。Fig03 起约 60 张：质量第一、认真 1:1，速度第二。禁止复用不改。不重建图。Runtime 仍只加载 `botdraw` 一次。
+- **Daniel t50u：** `paper-figure-scientific-layout-theory`，`sibling_panel_scale_ok` 同时记在 `paper-figure-visual-layout-harmony`。同角色三连尺度 ±10%；Validation 对齐 Output；文字水平、角色内一个字号；先加宽再拉高。门禁 `sibling_panel_scale_ok`、`validation_match_output_scale_ok`、`bullet_type_scale_ok`、`band_aspect_ok`、`layout_theory_ok`。说明 `gold_bars/fig01_validation_scale_layout_t50u/README.md`。t40u–t49u 不改。不重建图。Runtime 仍只加载 `botdraw` 一次。
+- **Daniel t51u：** `paper-figure-nn-heatmap-layout`，并由 `paper-figure-forbid-reuse-1to1` 引用。Panel A 的 RTD / 多点 T / 稀疏 ε 尖落在量到的传感器或光纤点，尖心质心写入量测 JSON。门禁 `chassis_callout_tip_ok`。说明 `gold_bars/fig01_chassis_callout_tips_t51u/README.md`。不重建图。Runtime 仍只加载 `botdraw` 一次。
 - **t24u–t27u：** `paper-figure-a2d-gold-refine`。质量第一（t27u）。金标 `gold_bars/owner_a2d_t24u/`。箭头外观像小三角，实现用原生 `headEnd`。
 
 ## 新 bot：自检预调试
@@ -133,6 +135,7 @@ python3 tools/quality_sync.py font-evidence --pdf path/to/exported.pdf
 - `paper-figure-panel-block-detail`
 - `paper-figure-quality-merge`
 - `paper-figure-scene-ui`
+- `paper-figure-scientific-layout-theory`
 - `paper-figure-semantic-overlap-exceptions`
 - `paper-figure-source-symbol-audit`
 - `paper-figure-spatial-ocr-pairing`
