@@ -25,6 +25,7 @@ Before B, A cars/roads/hardware frames must already use Confirmation vector (`li
 - **Forbidden as B deliverable:** blurry ORIG paste, half-crop screenshots, or oversimplified grey-block Cycles that do not match ORIG composition (missing cabinets, screens, cables, packs, sensors).
 - If a hardware/vehicle slot looks worse than ORIG or like a toy block, **rebuild the Blender scene** to ORIG composition (geometry + cables + panels), re-render, swap into B pptx, then SBS.
 - Canonical example: **Fig08 panel (a)** triad — Leading-OEM HIL pack, FiSens box+fiber, Public PV/wind/home — must be Confirmation-grade Cycles insets in `out_B`, not crude blocks.
+- **Heatmaps（Daniel t40u）：** a heatmap slot is Blender Cycles grade or equal. Colormap, range, and spatial structure match ORIG. A blurry paste, posterized block, or flat fill fails `heatmap_grade_ok`. See [paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout).
 
 ## Quality sync — geometry, then material, then light
 Split vehicles by the projection you can see: short roof, long roof, hatch, notchback, side view. Measure aspect, shoulder and tail, wheelbase and track, roof and window boundaries, window arc, wheels, lamps, and bumper before assigning a material. Do not guess a brand or a blueprint. Do not recolor one silver car and rotate it into a different class.
