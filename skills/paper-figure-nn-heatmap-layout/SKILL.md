@@ -2,20 +2,22 @@
 name: paper-figure-nn-heatmap-layout
 description: >-
   Use when a neural-net schematic, heatmap, callout, car, or dense panel drifts
-  from ORIG (Daniel t40u–t43u): full topology, ORIG-thin mesh, both cars 1:1,
+  from ORIG (Daniel t40u–t44u): full topology, ORIG-thin mesh, both cars 1:1,
   loom-joined RTD/thermometer tails, ORIG heatmap composition including
   T(x,y,z,t) with no invented tilt, clear Validation Comparison borders,
-  Panel B backbone arrows 1:1, and measure-once px→PPT proportions. Gates
-  nn_schematic_ok, heatmap_grade_ok, arrow_referent_ok, whitespace_ok,
-  nn_line_weight_ok, cars_1to1_ok, arrow_loom_tail_ok, heatmap_orig_match_ok,
-  validation_panel_ok, panel_b_arrows_1to1_ok, proportion_measure_ok.
+  Panel B backbone arrows 1:1, measure-once px→PPT proportions, arrow bends
+  that match measured waypoints, no stacked overlapping layers, and same-role
+  fonts. Gates nn_schematic_ok, heatmap_grade_ok, arrow_referent_ok,
+  whitespace_ok, nn_line_weight_ok, cars_1to1_ok, arrow_loom_tail_ok,
+  heatmap_orig_match_ok, validation_panel_ok, panel_b_arrows_1to1_ok,
+  proportion_measure_ok, arrow_bend_match_ok, layer_overlap_ok, font_role_ok.
   Locked into botdraw.
 ---
-# paper-figure-nn-heatmap-layout（Daniel t40u · t41u · t42u · t43u）
+# paper-figure-nn-heatmap-layout（Daniel t40u · t41u · t42u · t43u · t44u）
 
-**失败类：** 网络图画成空壳或粗线网格、热图达不到 Cycles 级或构图偏离 ORIG、标注箭头没扎到同一物理对象或尾没接入电池线束、双车不 1:1、Validation Comparison 边框不清、Panel B 神经/模型骨干箭头没有整张 1:1、未先量测就按感觉落比例、密图面板里留大块死白。
+**失败类：** 网络图画成空壳或粗线网格、热图达不到 Cycles 级或构图偏离 ORIG、标注箭头没扎到同一物理对象或尾没接入电池线束、双车不 1:1、Validation Comparison 边框不清、Panel B 神经/模型骨干箭头没有整张 1:1、未先量测就按感觉落比例、箭头弯折不跟 ORIG、层叠在一起、同角色字号不齐或标签挤死、密图面板里留大块死白。
 
-金标清单：`gold_bars/fig01_nn_heatmap_arrow_whitespace_t40u/checklist.md`（t40u）与 `gold_bars/fig01_nn_line_arrow_car_heatmap_t41u/checklist.md`（t41u–t43u）。两份都只 checklist，不含主人私有截图，不提交大体积 orig.png。
+金标清单：`gold_bars/fig01_nn_heatmap_arrow_whitespace_t40u/checklist.md`（t40u）、`gold_bars/fig01_nn_line_arrow_car_heatmap_t41u/checklist.md`（t41u–t43u）、`gold_bars/fig01_arrow_bend_overlap_font_t44u/checklist.md`（t44u）。都只 checklist，不含主人私有截图，不提交大体积 orig.png。
 
 ## 硬合同（t40u）
 1. **神经网络全拓扑（`nn_schematic_ok`）。** 画出 ORIG 上看得见的每一层、节点行、skip/残差和层间连线。先写 `diag/<fig>_nn_topology.json`（层名、节点数、边）。标了 "NN" 的圆角矩形、单色灰卡、没有节点的壳 = 空壳 = FAIL。拓扑跟 ORIG（谁连谁），禁止换成通用 MLP。
@@ -42,12 +44,19 @@ description: >-
     - PASS 前必须已有 `diag/<fig>_ocr_proportion.json` 与 `diag/<fig>_ocr_layout.json`，或同等量测 JSON（`diag/<fig>_measure_coords.json` 可作补充，不能代替这两份，除非其中字段覆盖角色比、质心和 gutter，并在门禁里注明 `measure_json`）。
     - 没有这两份（或注明的同等 JSON）就宣称 PASS = FAIL。
 
+## 硬合同（t44u）
+12. **箭头弯折跟 ORIG（`arrow_bend_match_ok`）。** 量每条弯折箭头的 waypoint，不只量尖尾或只写「正交」。弯的个数、拐点顺序和拐向跟 ORIG，px→PPT 1:1。写入 `diag/<fig>_workflow_edges.json` 的 `waypoints[]`。该弯却拉直、该直却多拐、拐点不在量到的位置 = FAIL。走线技能仍是 [workflow-edges-complete](sand-workflow:paper-figure-workflow-edges-complete)。
+13. **禁止叠层（`layer_overlap_ok`）。** 分开的层不得叠成一摞。点名失败：Q-FLN 与分支标题叠在一起；ε 压进 Closure；Cross-Gating 头堆成一摞；文字穿过箭头。源图科学叠放的例外账不放过这些新叠层。
+14. **字号按角色调（`font_role_ok`）。** 同一角色的 Q 与 ε 共用一个量到的字号。拥挤标签扩框、换行或整组缩，仍留在 ORIG 的那一块。同 `(panel, role)` max/min ≤ 1.08，配对 [paper-figure-type-calibration](sand-workflow:paper-figure-type-calibration)。
+15. **PASS 前自检 SBS 裁切。** 弯折、叠层、字号三类区域各做 SBS 再写 `pass`。没裁的那一类，对应门禁为 false。流程与 `sbs_regions[]` 见 [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1)。
+
 ## 门禁
-`qa/<fig>_nn_heatmap_layout.json`：`nn_schematic_ok`, `heatmap_grade_ok`, `arrow_referent_ok`, `whitespace_ok`, `nn_line_weight_ok`, `cars_1to1_ok`, `arrow_loom_tail_ok`, `heatmap_orig_match_ok`, `validation_panel_ok`, `panel_b_arrows_1to1_ok`, `proportion_measure_ok`, `measure_json[]`, `failing_ids[]`, `pass`。
-任一项 false，或缺少比例量测 JSON → 不得宣称 PASS，不得上传 Drive。散文「ORIG 级」不能代替这些字段。
+`qa/<fig>_nn_heatmap_layout.json`：`nn_schematic_ok`, `heatmap_grade_ok`, `arrow_referent_ok`, `whitespace_ok`, `nn_line_weight_ok`, `cars_1to1_ok`, `arrow_loom_tail_ok`, `heatmap_orig_match_ok`, `validation_panel_ok`, `panel_b_arrows_1to1_ok`, `proportion_measure_ok`, `arrow_bend_match_ok`, `layer_overlap_ok`, `font_role_ok`, `measure_json[]`, `sbs_regions[]`, `failing_ids[]`, `pass`。
+任一项 false，缺少比例量测 JSON，或 `sbs_regions[]` 缺 bend / overlap / font → 不得宣称 PASS，不得上传 Drive。散文「ORIG 级」不能代替这些字段。
 
 ## 反馈
 `user_feedback_*/t40u_nn_heatmap_arrow_whitespace/` → 本技能 + botdraw。
 `user_feedback_*/t41u_nn_line_arrow_car_heatmap/` → 线宽、双车、线束尾、热图构图、Validation 边框。
 `user_feedback_*/t42u_panel_b_arrows_1to1/` → Panel B 边清单与箭头。
-`user_feedback_*/t43u_proportion_measure/` → 先量后画。流程禁复用见 [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1)。
+`user_feedback_*/t43u_proportion_measure/` → 先量后画。
+`user_feedback_*/t44u_arrow_bend_overlap_font/` → 弯折、叠层、字号。流程禁复用见 [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1)。

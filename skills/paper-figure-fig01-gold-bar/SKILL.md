@@ -31,5 +31,8 @@ Fig01 also loads [paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-
 ## NN line, cars, loom tails, heatmap, Panel B arrows, proportions (Daniel t41u–t43u)
 Same skill plus [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1). PASS also needs `nn_line_weight_ok`, `cars_1to1_ok`, `arrow_loom_tail_ok`, `heatmap_orig_match_ok`, `validation_panel_ok`, `panel_b_arrows_1to1_ok`, and `proportion_measure_ok`. Panel B backbone arrows are a measure-once edge inventory drawn with workflow-edges-complete, native-ppt-arrows, and arrow-proofread. Proportions come from `diag/<fig>_ocr_proportion.json` and `diag/<fig>_ocr_layout.json` (or an equivalent measure JSON) before PASS. Checklist: `gold_bars/fig01_nn_line_arrow_car_heatmap_t41u/checklist.md` (checklist only; no owner screenshots; do not commit a large orig.png).
 
+## Arrow bends, layer stack, font roles (Daniel t44u)
+PASS also needs `arrow_bend_match_ok`, `layer_overlap_ok`, and `font_role_ok`. Bent arrows match measured ORIG waypoints. Q-FLN and branch titles, ε and Closure, Cross-Gating heads, and text versus arrows do not stack. Same-role Q and ε share one size; crowded labels are adjusted. Self-check those SBS crop regions before PASS. Checklist: `gold_bars/fig01_arrow_bend_overlap_font_t44u/checklist.md` (checklist only; no large orig.png).
+
 ## General
 Clearance, full OMML, arrow+tail, layered ORIG-grade UI for all panels. See botdraw locked stack (t12u MSO + t13u OCR proportion).

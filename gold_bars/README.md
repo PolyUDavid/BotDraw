@@ -18,6 +18,7 @@ Each archetype:
 | `owner_a2d_t24u` | t24u owner A-scheme 2D gold (pptx + prev + fbg_ref_crops + meta). Skill `paper-figure-a2d-gold-refine`. |
 | `fig01_nn_heatmap_arrow_whitespace_t40u` | Daniel t40u Fig01 PASS checklist only (NN topology, Cycles-grade heatmap, callout referent, dense-panel whitespace). No owner screenshots. Skill `paper-figure-nn-heatmap-layout`. |
 | `fig01_nn_line_arrow_car_heatmap_t41u` | Daniel t41u–t43u Fig01 PASS checklist only (ORIG-thin NN mesh, both cars 1:1, loom-joined arrow tails, heatmap composition, Validation borders, Panel B backbone arrows 1:1, measure-then-draw). No owner screenshots and no large orig.png. Skills `paper-figure-nn-heatmap-layout` and `paper-figure-forbid-reuse-1to1`. |
+| `fig01_arrow_bend_overlap_font_t44u` | Daniel t44u Fig01 PASS checklist only (arrow bends match measured waypoints, no stacked layers, same-role fonts). No owner screenshots and no large orig.png. Skills `paper-figure-nn-heatmap-layout` and `paper-figure-forbid-reuse-1to1`. |
 
 See skill `paper-figure-gold-bar-calibration`.
 
