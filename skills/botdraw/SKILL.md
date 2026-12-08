@@ -1,9 +1,11 @@
 ---
 name: botdraw
 description: >-
-  PRIMARY BotDraw entry. Quality-first (t27u); t12–t45 craft locks incl.
+  PRIMARY BotDraw entry. Quality-first (t27u); t12–t48 craft locks incl.
   arrow-proofread 校审, panel-block-detail, nn-heatmap-layout,
-  forbid-reuse-1to1, visual-layout-harmony; Runtime botdraw once.
+  forbid-reuse-1to1, visual-layout-harmony; t46u–t48u whitespace, hardware
+  arrows, Elastic-strain T-junction, FBG Δλ(t), progressive heatmaps.
+  Runtime botdraw once.
 ---
 # botdraw — 主入口
 
@@ -16,6 +18,7 @@ description: >-
 
 ## Runtime
 Skill 一次 botdraw → 量测（边清单+方向+弯折 waypoint+板块细节+箭头长度与尖尾+NN 拓扑/线宽/节点+热图构图+参照+死白+双车+Panel B 块+OCR 比例+叠层+同角色字号+视觉和谐）→ 一次 builder → 批 gates（含 **arrow-proofread 校审** + block_detail + nn_heatmap + forbid-reuse + visual-layout-harmony）→ SBS 裁切自检。Runtime 仍只加载本技能一次。
+t46u–t48u：[paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout) + [paper-figure-visual-layout-harmony](sand-workflow:paper-figure-visual-layout-harmony) + [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1) — Guardian NN 与三热图留白比 ±15%、Validation Ref→Pred→Err 原生箭头、Panel B 硬件箭头与 Elastic-strain 竖茎 T 杠、FBG 稀疏 Δλ(t) 虚线引线、Output T/ε/q̇ 与 Validation 两组热图循序渐进（禁复制粘贴）。不逐条重载 Catalog。
 
 ## 锁定要点
 - 边完整 + 正交弯折、端点接满（t29u）：[workflow-edges-complete](sand-workflow:paper-figure-workflow-edges-complete) · [native-ppt-arrows](sand-workflow:paper-figure-native-ppt-arrows)
@@ -28,6 +31,9 @@ Skill 一次 botdraw → 量测（边清单+方向+弯折 waypoint+板块细节+
 - **先量准再按比例画（t43u）**：一次量 ORIG（OCR 角色比、质心、gutter、箭头长度、NN 笔画/节点 px、车比例、热图分块、Panel B 块）再 px→PPT 1:1。配对 [paper-figure-ocr-proportion-layout](sand-workflow:paper-figure-ocr-proportion-layout) + [paper-figure-hierarchical-measure](sand-workflow:paper-figure-hierarchical-measure)。门禁 `proportion_measure_ok`。PASS 前须有 `diag/<fig>_ocr_proportion.json` 与 `diag/<fig>_ocr_layout.json`（或同等量测 JSON）
 - **弯折 / 叠层 / 字号（t44u）**：[paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1) + [paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout) — 箭头弯折量 waypoint 跟 ORIG；禁止叠层（Q-FLN 与分支标题、ε 压进 Closure、Cross-Gating 头堆叠、字穿箭头）；同角色 Q/ε 同字号，拥挤标签调开。PASS 前自检这三类 SBS 裁切。门禁 `arrow_bend_match_ok` · `layer_overlap_ok` · `font_role_ok`。清单 `gold_bars/fig01_arrow_bend_overlap_font_t44u/checklist.md`。Runtime 仍只加载本技能一次
 - **视觉和谐（t45u）**：[paper-figure-visual-layout-harmony](sand-workflow:paper-figure-visual-layout-harmony)，并由 [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1) 锁住 — 邻近、对齐、尺度层级、间隙、长宽比、视觉重量、先摊平再堆叠。OCR 叠字通过仍可能不和谐。门禁 `text_marker_clearance_ok` · `module_gutter_ok` · `schematic_scale_ok` · `card_title_clearance_ok` · `visual_harmony_ok`。Fig01：四尺度 Fourier 摊平；Sparse FBG 输入与点留白；Guardian NN 缩回量到的框；Validation 卡片不吃标题。清单 `gold_bars/fig01_visual_layout_harmony_t45u/checklist.md`。Runtime 仍只加载本技能一次
+- **留白 / 热图间箭头 / 硬件箭头（t46u）**：[paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout)，`whitespace_ratio_ok` 与 `sibling_edge_ok` 同时写入 [paper-figure-visual-layout-harmony](sand-workflow:paper-figure-visual-layout-harmony) — Guardian NN 与三张热图留白比 ±15%；Validation Ref→Pred→Err 原生箭头，禁止高空柱；NN 网格只略加粗到 ORIG，仍纤细，禁难看粗线；Chassis→结构/温度计尖清楚；Chassis↔interrogator↔cycler 与 interrogator→NN 清单 1:1。门禁 `guardian_nn_heatmap_whitespace_ok` · `validation_inter_heatmap_arrows_ok` · `panel_b_hardware_arrows_ok` · `nn_line_weight_ok` · `whitespace_ratio_ok` · `sibling_edge_ok`。清单 `gold_bars/fig01_nn_whitespace_arrow_t46u/README.md`
+- **Elastic-strain 分叉（t47u）**：[paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1) — 竖茎 → 水平 T 杠 → 三个头进入 Recommended 的 block depth、order depth、ECTM head，1:1。Recommended 标签不压 OMML。门禁 `panel_b_branch_arrows_ok` · `recommended_card_text_clearance_ok`。清单 `gold_bars/fig01_panel_b_branch_arrows_t47u/README.md`。擦掉重画，不复用上一张
+- **FBG 输入与热图循序渐进（Daniel t48u）**：[paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout)，并由 forbid-reuse 锁住 — FBG/Guardian Input 稀疏 Δλ(t) 与虚线引线跟 ORIG；Output T→ε→q̇ 与 Validation Ref→Pred→Err 都循序渐进，禁复制粘贴。第二组的原生箭头仍是 t46u。门禁 `fbg_input_topology_ok` · `heatmap_progressive_ok` · `validation_inter_heatmap_arrows_ok`。清单 `gold_bars/fig01_heatmap_progressive_t48u/README.md`。Kevin OCR t48u（`ocr_font_overlap`）仍是另一道门。Runtime 仍只加载本技能一次
 - 轴朝外：[layout-gates](sand-workflow:paper-figure-layout-gates)
 - A2D：[a2d-gold-refine](sand-workflow:paper-figure-a2d-gold-refine) + `gold_bars/owner_a2d_t24u/`
 - t12–t19：MSO / OCR / textbox / chart labels / containment

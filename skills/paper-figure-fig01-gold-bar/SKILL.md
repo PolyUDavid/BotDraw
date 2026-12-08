@@ -37,5 +37,14 @@ PASS also needs `arrow_bend_match_ok`, `layer_overlap_ok`, and `font_role_ok`. B
 ## Visual layout harmony (Daniel t45u)
 PASS also needs `text_marker_clearance_ok`, `module_gutter_ok`, `schematic_scale_ok`, `card_title_clearance_ok`, and `visual_harmony_ok` in `qa/<fig>_visual_layout_harmony.json`. Flatten the 4-scale Fourier. Keep Sparse FBG input off the dots. Shrink Guardian NN to the measured box. Keep Validation cards clear of their titles. The t45u lock in forbid-reuse-1to1 points at [paper-figure-visual-layout-harmony](sand-workflow:paper-figure-visual-layout-harmony). Checklist: `gold_bars/fig01_visual_layout_harmony_t45u/checklist.md` (checklist only; no large orig.png).
 
+## Whitespace, inter-heatmap arrows, hardware arrows (Daniel t46u)
+PASS also needs `guardian_nn_heatmap_whitespace_ok`, `whitespace_ratio_ok`, `sibling_edge_ok`, `validation_inter_heatmap_arrows_ok`, `nn_line_weight_ok`, and `panel_b_hardware_arrows_ok`. Guardian NN and its three heatmaps match ORIG 留白 within ±15%. Validation Ref→Pred→Err uses native arrows and no tall empty pillars. The NN mesh may thicken only up to the measured ORIG stroke and stays delicate. Chassis tips onto structure and thermometers are clear. Chassis↔interrogator↔cycler and interrogator→NN are a 1:1 inventory. `whitespace_ratio_ok` and `sibling_edge_ok` are also fields on the harmony JSON; the thresholds live in nn-heatmap-layout. Note: `gold_bars/fig01_nn_whitespace_arrow_t46u/README.md` (README only; no binary crops).
+
+## Elastic-strain T-junction (Daniel t47u)
+PASS also needs `panel_b_branch_arrows_ok` and `recommended_card_text_clearance_ok` in `qa/<fig>_forbid_reuse_1to1.json`. Elastic strain → vertical stem → horizontal T-bar → three heads into Recommended block depth, order depth, and ECTM head, 1:1 with ORIG. Recommended card labels do not overlap OMML. The wipe-not-reuse rule is unchanged. Note: `gold_bars/fig01_panel_b_branch_arrows_t47u/README.md`.
+
+## FBG input and progressive heatmaps (Daniel t48u)
+PASS also needs `fbg_input_topology_ok` and `heatmap_progressive_ok`. FBG/Guardian Input sparse Δλ(t) and dashed leaders match ORIG. Both trios progress: Output T → ε → q̇ and Validation Ref → Pred → Err. Identical copy-paste heatmaps fail. The second trio still needs the t46u native arrows (`validation_inter_heatmap_arrows_ok`). This lock is not Kevin OCR t48u. Note: `gold_bars/fig01_heatmap_progressive_t48u/README.md`.
+
 ## General
 Clearance, full OMML, arrow+tail, layered ORIG-grade UI for all panels. See botdraw locked stack (t12u MSO + t13u OCR proportion).
