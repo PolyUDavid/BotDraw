@@ -35,6 +35,7 @@ FIG_ROOT=<onboard_root> python tools/layout_type_shape_gate.py A OnboardDemo
 - **t29u：** 箭头优先正交弯折、端点接满、少斜线；原生 `headEnd` 不变。
 - **t32u：** `paper-figure-arrow-proofread`。校审方向对齐 ORIG、轴尖朝外、不压字、原生头够大。见 `gold_bars/owner_a2d_t24u/meta/T32U_ARROW_PROOFREAD.md`。
 - **t34u：** `paper-figure-panel-block-detail`。每个 section/branch 按 ORIG 画内部模块，禁止空壳；箭头长度必须跨空隙，禁止无故超短 stub。见 `gold_bars/owner_a2d_t24u/meta/T34U_BLOCK_DETAIL_ARROW_LEN.md`。
+- **t40u：** `paper-figure-nn-heatmap-layout`。神经网络必须是 ORIG 全拓扑，禁止空壳；热图须达 Blender Cycles 级或同等；标注箭头尖扎同一物理参照，并校比例与对齐；密图面板禁止大块死白。门禁 `nn_schematic_ok`、`heatmap_grade_ok`、`arrow_referent_ok`、`whitespace_ok`。清单 `gold_bars/fig01_nn_heatmap_arrow_whitespace_t40u/checklist.md`。
 - **t24u–t27u：** `paper-figure-a2d-gold-refine`。质量第一（t27u）。金标 `gold_bars/owner_a2d_t24u/`。箭头外观像小三角，实现用原生 `headEnd`。
 
 ## 新 bot：自检预调试
@@ -87,7 +88,7 @@ python3 tools/spatial_ocr_pairing.py --source qa/src_boxes.json --redraw qa/redr
 python3 tools/quality_sync.py font-evidence --pdf path/to/exported.pdf
 ```
 
-## 要拷贝的技能文件夹（46）
+## 要拷贝的技能文件夹（47）
 
 - `a-ppt`
 - `advsci-endnote-polish`
@@ -118,6 +119,7 @@ python3 tools/quality_sync.py font-evidence --pdf path/to/exported.pdf
 - `paper-figure-media-slot-harmony`
 - `paper-figure-mso-pptx-fidelity`
 - `paper-figure-native-ppt-arrows`
+- `paper-figure-nn-heatmap-layout`
 - `paper-figure-ocr-proportion-layout`
 - `paper-figure-onboard-selftest`
 - `paper-figure-panel-block-detail`

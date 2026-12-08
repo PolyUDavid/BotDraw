@@ -7,7 +7,7 @@ description: >-
 ---
 # Dense figure region pipeline
 
-Companion: quality-merge, fig01-gold-bar, scene-ui, full-omml, arrow-proportion.
+Companion: quality-merge, fig01-gold-bar, scene-ui, full-omml, arrow-proportion, [paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout).
 
 ## Pipeline
 1. Slice regions + orig_zoom.
@@ -18,6 +18,7 @@ Companion: quality-merge, fig01-gold-bar, scene-ui, full-omml, arrow-proportion.
 6. Screenshot-as-you-draw to Kevin.
 7. Next fig only after current meets full checklist (or Kevin continue-all).
 8. B last.
+9. **密图死白（Daniel t40u）。** 面板内部，ORIG 有模块、标签、热图或连线的位置不得留大块空白。外边距可以留；内部能再塞进一个模块的空洞失败 `whitespace_ok`。见 [paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout)。
 
 ## Anti-patterns
-Skipping UI polish on later figs; global type scale after freeze; approx_pass with coarse icons.
+Skipping UI polish on later figs; global type scale after freeze; approx_pass with coarse icons; a dense panel with a large interior hole.

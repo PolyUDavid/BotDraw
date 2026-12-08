@@ -16,6 +16,7 @@ Each archetype:
 | `type_title_body_caption` | type ladder (with PPT ruler) |
 | `asset_icons_row` | t126 Kevin ORIG asset cards (orig.png + checklist.md; pass_example not frozen) |
 | `owner_a2d_t24u` | t24u owner A-scheme 2D gold (pptx + prev + fbg_ref_crops + meta). Skill `paper-figure-a2d-gold-refine`. |
+| `fig01_nn_heatmap_arrow_whitespace_t40u` | Daniel t40u Fig01 PASS checklist only (NN topology, Cycles-grade heatmap, callout referent, dense-panel whitespace). No owner screenshots. Skill `paper-figure-nn-heatmap-layout`. |
 
 See skill `paper-figure-gold-bar-calibration`.
 

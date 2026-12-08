@@ -25,5 +25,8 @@ After `STOP_SAME_CLASS: Inside_RWKV_chip_caption_pile`, do **not** micro-nudge c
 3. Rebuild the whole Dual/Inside module from `diag/<fig>_dual_inside_measure.json` (1:1), not local nudges.
 4. PASS only when SBS Dual crop matches ORIG breathing room and checklist fields are checked.
 
+## NN / heatmap / callout / whitespace (Daniel t40u)
+Fig01 also loads [paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout). PASS needs `nn_schematic_ok`, `heatmap_grade_ok`, `arrow_referent_ok`, and `whitespace_ok`. Checklist: `gold_bars/fig01_nn_heatmap_arrow_whitespace_t40u/checklist.md` (checklist only; no owner screenshots).
+
 ## General
 Clearance, full OMML, arrow+tail, layered ORIG-grade UI for all panels. See botdraw locked stack (t12u MSO + t13u OCR proportion).
