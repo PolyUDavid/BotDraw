@@ -34,6 +34,7 @@ FIG_ROOT=<onboard_root> python tools/layout_type_shape_gate.py A OnboardDemo
 - **t23u：** `paper-figure-workflow-edges-complete`。ORIG 箭头、连线、分叉都要在；量完边清单再一次画原生连接线。文字不叠不能代替边完整。
 - **t29u：** 箭头优先正交弯折、端点接满、少斜线；原生 `headEnd` 不变。
 - **t32u：** `paper-figure-arrow-proofread`。校审方向对齐 ORIG、轴尖朝外、不压字、原生头够大。见 `gold_bars/owner_a2d_t24u/meta/T32U_ARROW_PROOFREAD.md`。
+- **t34u：** `paper-figure-panel-block-detail`。每个 section/branch 按 ORIG 画内部模块，禁止空壳；箭头长度必须跨空隙，禁止无故超短 stub。见 `gold_bars/owner_a2d_t24u/meta/T34U_BLOCK_DETAIL_ARROW_LEN.md`。
 - **t24u–t27u：** `paper-figure-a2d-gold-refine`。质量第一（t27u）。金标 `gold_bars/owner_a2d_t24u/`。箭头外观像小三角，实现用原生 `headEnd`。
 
 ## 新 bot：自检预调试
@@ -86,7 +87,7 @@ python3 tools/spatial_ocr_pairing.py --source qa/src_boxes.json --redraw qa/redr
 python3 tools/quality_sync.py font-evidence --pdf path/to/exported.pdf
 ```
 
-## 要拷贝的技能文件夹（45）
+## 要拷贝的技能文件夹（46）
 
 - `a-ppt`
 - `advsci-endnote-polish`
@@ -119,6 +120,7 @@ python3 tools/quality_sync.py font-evidence --pdf path/to/exported.pdf
 - `paper-figure-native-ppt-arrows`
 - `paper-figure-ocr-proportion-layout`
 - `paper-figure-onboard-selftest`
+- `paper-figure-panel-block-detail`
 - `paper-figure-quality-merge`
 - `paper-figure-scene-ui`
 - `paper-figure-semantic-overlap-exceptions`
