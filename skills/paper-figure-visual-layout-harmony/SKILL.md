@@ -7,14 +7,15 @@ description: >-
   text_marker_clearance_ok, module_gutter_ok, schematic_scale_ok,
   card_title_clearance_ok, visual_harmony_ok. Fig01: flatten the 4-scale
   Fourier, keep Sparse FBG input off the dots, shrink Guardian NN, keep
-  Validation cards clear of titles. Locked into botdraw. Runtime still loads
-  botdraw once.
+  Validation cards clear of titles. Also lock t46u whitespace_ratio_ok and
+  sibling_edge_ok (thresholds live in nn-heatmap-layout). Locked into
+  botdraw. Runtime still loads botdraw once.
 ---
 # paper-figure-visual-layout-harmony（Daniel t45u）
 
 **失败类：** 框不重叠、OCR 叠字也绿，版面仍然不和谐。四尺度 Fourier 被堆成一摞；Sparse FBG 的输入字压在点上；Guardian NN 比 ORIG 大；Validation 卡片吃掉标题。
 
-t48u/t49u 只证明字高、叠字和叠图。本技能是其后的比例与间隙门禁。流程禁复用见 [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1)。字号比与模块位置仍走 [paper-figure-ocr-proportion-layout](sand-workflow:paper-figure-ocr-proportion-layout)。同角色字号与叠图仍走 [paper-figure-layout-distribution](sand-workflow:paper-figure-layout-distribution)。
+Kevin 的 t48u/t49u 只证明字高、叠字和叠图。本技能是其后的比例与间隙门禁。Daniel Fig01 t48u（热图循序渐进、FBG 输入）是另一道门，不在这句里。流程禁复用见 [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1)。字号比与模块位置仍走 [paper-figure-ocr-proportion-layout](sand-workflow:paper-figure-ocr-proportion-layout)。同角色字号与叠图仍走 [paper-figure-layout-distribution](sand-workflow:paper-figure-layout-distribution)。
 
 金标清单：`gold_bars/fig01_visual_layout_harmony_t45u/checklist.md`（只 checklist，不提交大体积 orig.png）。
 
@@ -38,7 +39,7 @@ t48u/t49u 只证明字高、叠字和叠图。本技能是其后的比例与间�
 
 先有 t43u 的 `diag/<fig>_ocr_proportion.json` 与 `diag/<fig>_ocr_layout.json`（模块、文字框、标记、gutter、质心）。再写 `qa/<fig>_visual_layout_harmony.json`。
 
-字段：`text_marker_clearance_ok`, `module_gutter_ok`, `schematic_scale_ok`, `card_title_clearance_ok`, `visual_harmony_ok`, `archetypes[]`, `absent[]`, `measure_json[]`, `sbs_regions[]`, `failing_ids[]`, `pass`。
+字段：`text_marker_clearance_ok`, `module_gutter_ok`, `schematic_scale_ok`, `card_title_clearance_ok`, `visual_harmony_ok`, `whitespace_ratio_ok`, `sibling_edge_ok`, `archetypes[]`, `absent[]`, `measure_json[]`, `sbs_regions[]`, `failing_ids[]`, `pass`。
 
 - **`text_marker_clearance_ok`。** 每条输入/标签文字与每个点或标记满足第 4 条的间隙和 IoU。点直径在 0.92–1.08。没有标记时写入 `absent[]: "markers"`，不能靠缺字段当成 true。
 - **`module_gutter_ok`。** 每一对兄弟模块的 gutter 和对齐满足第 1、2、4 条。有兄弟模块就必须量，不能缺省。
@@ -46,7 +47,7 @@ t48u/t49u 只证明字高、叠字和叠图。本技能是其后的比例与间�
 - **`card_title_clearance_ok`。** 每张带标题的卡片满足第 4 条的标题间隙。没有这类卡片时写入 `absent[]: "cards"`。
 - **`visual_harmony_ok`。** 上面四项都为 true，且七条规则对在场的原型都成立（摊平、邻近、对齐、尺度层级、长宽比、视觉重量）。任一条失败则本项 false。
 
-`pass` 为 true 仅当这五项都为 true，且每个 `present: true` 的原型在 `sbs_regions[]` 里有一条 `ok: true`。`kind` 取 `fourier` | `fbg_dots` | `guardian_nn` | `validation_card`。缺一类，`pass` 就是 false。散文「看起来齐」不能代替这些字段。t48u/t49u/t44u 任一失败时，本文件也不得写成 PASS。
+`pass` 为 true 仅当这五项 OCR/几何门禁都为 true，t46u 的 `whitespace_ratio_ok` 与 `sibling_edge_ok` 也都为 true，且每个 `present: true` 的原型在 `sbs_regions[]` 里有一条 `ok: true`。`kind` 取 `fourier` | `fbg_dots` | `guardian_nn` | `validation_card`。缺一类，`pass` 就是 false。散文「看起来齐」不能代替这些字段。Kevin OCR t48u、t49u、t44u 任一失败时，本文件也不得写成 PASS。Daniel Fig01 t48u（热图循序渐进）是另一道门，见 [paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout)，不改这里的五项。
 
 ## Fig01 四个原型
 
@@ -59,6 +60,18 @@ Fig01 的 `archetypes[]` 必须四条都在。不在这张图上的写 `present:
 
 PASS 前对这四个在场原型各做一张 SBS 裁切（ORIG | 重绘），记入 `sbs_regions[]`。
 
+## t46u 留白比与兄弟边
+
+上面五项 OCR/几何门禁保持不变，阈值也不改。
+
+另加两项。±15% 的算法、Guardian NN 与三张热图（Fig01 为 Output 的 T、ε、q̇）、高空柱和高缝的定义，只以 [paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout) 的 t46u 为准。本文件不另写数字。
+
+- **`whitespace_ratio_ok`。** 那些块的留白比相对这一张 ORIG 在 ±15% 以内。量测是 `diag/<fig>_whitespace_ratio.json`。
+- **`sibling_edge_ok`。** 那些兄弟边的间隙相对 ORIG 在 ±15% 以内。禁止高空柱，也禁止并成一条缝。
+
+没有这组 Guardian NN + 三热图时，写入 `absent[]`: `"guardian_nn_heatmaps"`，不得缺字段冒充 true。清单 `gold_bars/fig01_nn_whitespace_arrow_t46u/README.md`。
+
 ## 反馈
 
 `user_feedback_*/t45u_visual_layout_harmony/` → 本技能 + [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1)。Runtime 仍只加载 [botdraw](sand-workflow:botdraw) 一次。
+`user_feedback_*/t46u_nn_whitespace_arrow/` → `whitespace_ratio_ok` 与 `sibling_edge_ok`。数字在 nn-heatmap-layout。
