@@ -29,6 +29,8 @@ FIG_ROOT=<onboard_root> python tools/layout_type_shape_gate.py A OnboardDemo
 - **t58u：** `@botdraw` 加载顺序包含 `paper-figure-media-slot-harmony`（边画边自检、禁截图裁半、可选局部 AI 补槽）。见 [docs/README_T58U.md](docs/README_T58U.md)。
 - **t68u B：** 需要 B 时加载顺序含 `paper-figure-b-blender`。糊截图或过简灰块 Cycles = FAIL；按 ORIG 用 Confirmation Cycles 重建（`film_transparent`、Freestyle `#34363A`、双 SUN、`SAMPLES≥96`）。范例：Fig08 (a) HIL / FiSens / PV。自测之后仍然有效。
 - **t126：** `@botdraw` 在 `paper-figure-scene-ui` 之后加载 `paper-figure-illustrator-layer-trace`（Illustrator 图层临摹 → 纯矢量 A-PPT；金标 `gold_bars/asset_icons_row`）。
+- **t12u–t19u（Daniel）：** 只加载 `botdraw` 即复现锁定栈：`paper-figure-mso-pptx-fidelity`、`paper-figure-ocr-proportion-layout`、`paper-figure-textbox-adapt`、`paper-figure-chart-label-boxes`、`paper-figure-box-containment`、`paper-figure-native-ppt-arrows`。
+- **t22u：** `paper-figure-throughput`。Runtime 只加载 `botdraw` 一次；Catalog 按需读，不在每图上逐条 Skill。
 
 ## 新 bot：自检预调试
 
@@ -80,7 +82,7 @@ python3 tools/spatial_ocr_pairing.py --source qa/src_boxes.json --redraw qa/redr
 python3 tools/quality_sync.py font-evidence --pdf path/to/exported.pdf
 ```
 
-## 要拷贝的技能文件夹（35）
+## 要拷贝的技能文件夹（42）
 
 - `a-ppt`
 - `advsci-endnote-polish`
@@ -91,6 +93,8 @@ python3 tools/quality_sync.py font-evidence --pdf path/to/exported.pdf
 - `paper-figure-a-ppt`
 - `paper-figure-arrow-proportion`
 - `paper-figure-b-blender`
+- `paper-figure-box-containment`
+- `paper-figure-chart-label-boxes`
 - `paper-figure-data-provenance`
 - `paper-figure-dense-region-pipeline`
 - `paper-figure-feedback-to-skill`
@@ -105,6 +109,9 @@ python3 tools/quality_sync.py font-evidence --pdf path/to/exported.pdf
 - `paper-figure-layout-gates`
 - `paper-figure-layout-gates-2`
 - `paper-figure-media-slot-harmony`
+- `paper-figure-mso-pptx-fidelity`
+- `paper-figure-native-ppt-arrows`
+- `paper-figure-ocr-proportion-layout`
 - `paper-figure-onboard-selftest`
 - `paper-figure-quality-merge`
 - `paper-figure-scene-ui`
@@ -112,6 +119,8 @@ python3 tools/quality_sync.py font-evidence --pdf path/to/exported.pdf
 - `paper-figure-source-symbol-audit`
 - `paper-figure-spatial-ocr-pairing`
 - `paper-figure-text-layout-clearance`
+- `paper-figure-textbox-adapt`
+- `paper-figure-throughput`
 - `paper-figure-type-calibration`
 - `paper-figure-unified-delivery`
 - `ppt-blender`

@@ -1,22 +1,29 @@
 ---
 name: paper-figure-fig01-gold-bar
 description: >-
-  Use when redrawing ConsensusRetNet figures after Kevin locked Fig01 t33_fix
-  look: clearance, full OMML, arrow+tail, gold_bar layered ORIG-grade UI —
-  Fig02–10 same bar (t53u/t54u).
+  Use when redrawing ConsensusRetNet / FBG figures after Kevin locked Fig01
+  gold_bar look: clearance, full OMML, arrow+tail, gold_bar layered ORIG-grade
+  UI — Fig02–10 same bar (t53u/t54u). Includes Inside RWKV chip-row archetype
+  after Daniel t16u STOP_SAME_CLASS on caption pile.
 ---
-# Fig01 gold + Fig02–10 production bar
+# Fig01 / cross-fig gold_bar UI bar
 
-**Visual:** Fig01 `t33_fix` clearance.
-**Arrows (t35u):** clear head + visible 小尾巴.
-**Math (t37u):** every ORIG formula → real OMML ([paper-figure-full-omml](sand-workflow:paper-figure-full-omml)).
-**UI (t38u/t53u):** [paper-figure-scene-ui](sand-workflow:paper-figure-scene-ui) + [paper-figure-gold-bar-calibration](sand-workflow:paper-figure-gold-bar-calibration) — 对照 `gold_bars/` 裁切，禁止散文单独过关。
+Load with [paper-figure-gold-bar-calibration](sand-workflow:paper-figure-gold-bar-calibration) and [botdraw](sand-workflow:botdraw).
 
-Load quality-merge, gold-bar-calibration, full-omml, arrow-proportion, scene-ui, indistinguishable-gate, dense-region.
+## Principle
+精致 = gold_bar crop + checklist + pass_example，不是散文。Fig02–10 同一 bar。
 
-## Checklist
-1. No overlap; whole-block text; shrink-only.
-2. full_omml_pass.
-3. Arrow gate (tail_visible); axes → axis_arrows_outward_pass.
-4. Layered UI / scene_ui pass with gold_bar fields (brain/gear when present).
-5. Region SBS; Fig04–10 same bar before Drive.
+## Inside RWKV chip row (Daniel t16u / Fig02)
+After `STOP_SAME_CLASS: Inside_RWKV_chip_caption_pile`, do **not** micro-nudge captions.
+
+1. Archive ORIG Dual/Inside crop under `gold_bars/inside_rwkv_chip_row/orig.png`.
+2. `checklist.md` must require:
+   - Colored chips carry **short title only** (DDTS, Time-Mix, State Update, Channel-Mix) — never the long gloss inside the chip.
+   - Gloss/caption sits **below** the chip with gap ≥ 0.4× caption font height; caption–caption gap ≥ 0.3× font; caption–chip IoU = 0.
+   - Inside strip height ≥ 0.92× ORIG strip height; one horizontal row, no wrap pile.
+   - Thermal and Strain Inside strips share the same role fonts and gutters.
+3. Rebuild the whole Dual/Inside module from `diag/<fig>_dual_inside_measure.json` (1:1), not local nudges.
+4. PASS only when SBS Dual crop matches ORIG breathing room and checklist fields are checked.
+
+## General
+Clearance, full OMML, arrow+tail, layered ORIG-grade UI for all panels. See botdraw locked stack (t12u MSO + t13u OCR proportion).
