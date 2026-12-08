@@ -1,0 +1,42 @@
+---
+name: paper-figure-forbid-reuse-1to1
+description: >-
+  Use before the next paper figure (Daniel t37u–t43u): do not reuse a previous
+  figure or redraw, trace each figure serially 1:1 from its own ORIG, measure
+  arrow tip and tail, confirm one figure at a time, trace Panel B backbone
+  arrows 1:1 from a measure-once edge inventory, and measure ORIG proportions
+  before drawing px→PPT 1:1. Gate proportion_measure_ok and
+  panel_b_arrows_1to1_ok. Locked into botdraw. Runtime still loads botdraw once.
+---
+# paper-figure-forbid-reuse-1to1（Daniel t37u–t43u）
+
+**失败类：** 拿上一张图或上一轮重绘当底复用；多图并行套同一模板；只量箭头尖不量尾；一张图还没确认就批量宣称 PASS；Panel B 骨干箭头没有整张 1:1；没量准就按感觉画比例。
+
+Fig01 的线宽、双车、线束尾、热图和 Validation 边框见 [paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout)。清单 `gold_bars/fig01_nn_line_arrow_car_heatmap_t41u/checklist.md`。
+
+## 硬合同（t37u–t41u）
+1. **禁止复用。** 每张图只从该图自己的 ORIG 临摹。禁止把上一张 Fig、上一轮 PPTX、或「差不多」的车 / 网络 / 热图贴过来改名。可以沿用金标的分层画法，几何、朝向、线宽、标签必须重新量。复用上一张的测量当这一张 = FAIL。
+2. **串行 1:1。** 一次只画一张。量测 → 一次 builder → gates → SBS，全部对照该图 ORIG。下一张不得提前套用上一张的坐标或模块。禁止先出一套再统一修。
+3. **尖和尾都要量。** 每条 callout、RTD、温度计箭头写下 tip 与 tail 的 ORIG 落点。只校尖、尾悬空、或尾没有接到 ORIG 的那束线 = FAIL。Fig01 电池线束尾是 `arrow_loom_tail_ok`。
+4. **一次一图确认。** 确认模式是单图：当前图的 gates 与 SBS 过了，才开始下一张。禁止用一张图的确认覆盖整套。用户未确认的图不得标 PASS。串行确认不是把 Catalog 逐条重载。Runtime 仍只加载 [botdraw](sand-workflow:botdraw) 一次。
+
+## 硬合同（t42u）
+5. **Panel B 整张神经/模型骨干箭头 1:1 临摹。** 该面板里每一条架构箭头都对照 ORIG，不是抽样、不是示意图。
+    - **边清单只量一次。** `diag/<fig>_workflow_edges.json` 写全 Panel B 的 `id, from, to, kind, head, tail, panel, route`。之后只按这份清单画。
+    - **落笔配对** [workflow-edges-complete](sand-workflow:paper-figure-workflow-edges-complete)、[native-ppt-arrows](sand-workflow:paper-figure-native-ppt-arrows)、[arrow-proofread](sand-workflow:paper-figure-arrow-proofread)。
+    - 门禁 `panel_b_arrows_1to1_ok`。缺边、方向反、头尾不在 ORIG 同一端点 = FAIL。没有 Panel B 的图在门禁里写 `panel_b: absent` 且不得用缺省冒充 true。
+
+## 硬合同（t43u）
+6. **先量准，再按正确比例画（`proportion_measure_ok`）。** 一次量完 ORIG，再 px→PPT 1:1。量：OCR 角色字号比、质心、gutter、箭头长度、NN 笔画与节点 px、车比例、热图分块、Panel B 块。
+    - 配对 [paper-figure-ocr-proportion-layout](sand-workflow:paper-figure-ocr-proportion-layout) 与 [paper-figure-hierarchical-measure](sand-workflow:paper-figure-hierarchical-measure)。
+    - PASS 前必须已有 `diag/<fig>_ocr_proportion.json` 与 `diag/<fig>_ocr_layout.json`，或同等量测 JSON（字段覆盖角色比、质心、gutter，并在门禁 `measure_json` 里点名）。`diag/<fig>_measure_coords.json` 是分层落位的补充。
+    - 没有这些 JSON 就宣称 PASS = FAIL。目测落位、最后整页放大 = FAIL。
+
+## 门禁
+`qa/<fig>_forbid_reuse_1to1.json`：`no_reuse_ok`, `serial_1to1_ok`, `tip_tail_measured_ok`, `one_fig_confirm_ok`, `panel_b_arrows_1to1_ok`, `proportion_measure_ok`, `measure_json[]`, `failing_ids[]`, `pass`。
+任一项 false → 不得宣称该图 PASS，不得开始下一张。Fig01 同时要求 `qa/<fig>_nn_heatmap_layout.json` 里同名两个字段为 true。
+
+## 反馈
+`user_feedback_*/t37u_t41u_forbid_reuse_1to1/` → 复用、串行、尖尾、单图确认。
+`user_feedback_*/t42u_panel_b_arrows_1to1/` → Panel B 边清单。
+`user_feedback_*/t43u_proportion_measure/` → 先量后画。

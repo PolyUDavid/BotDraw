@@ -1,8 +1,9 @@
 ---
 name: botdraw
 description: >-
-  PRIMARY BotDraw entry. Quality-first (t27u); t12–t40 craft locks incl.
-  arrow-proofread 校审, panel-block-detail, nn-heatmap-layout; Runtime botdraw once.
+  PRIMARY BotDraw entry. Quality-first (t27u); t12–t43 craft locks incl.
+  arrow-proofread 校审, panel-block-detail, nn-heatmap-layout,
+  forbid-reuse-1to1; Runtime botdraw once.
 ---
 # botdraw — 主入口
 
@@ -14,16 +15,20 @@ description: >-
 质量好 + 高效准确；禁随便搞与技能仪式。见 [throughput](sand-workflow:paper-figure-throughput)。
 
 ## Runtime
-Skill 一次 botdraw → 量测（边+方向+板块细节+箭头长度+NN 拓扑+热图+参照+死白）→ 一次 builder → 批 gates（含 **arrow-proofread 校审** + block_detail + nn_heatmap）→ SBS。
+Skill 一次 botdraw → 量测（边清单+方向+板块细节+箭头长度与尖尾+NN 拓扑/线宽/节点+热图构图+参照+死白+双车+Panel B 块+OCR 比例）→ 一次 builder → 批 gates（含 **arrow-proofread 校审** + block_detail + nn_heatmap + forbid-reuse）→ SBS。
 
 ## 锁定要点
 - 边完整 + 正交弯折、端点接满（t29u）：[workflow-edges-complete](sand-workflow:paper-figure-workflow-edges-complete) · [native-ppt-arrows](sand-workflow:paper-figure-native-ppt-arrows)
 - **板块内部细节（t34u）**：[panel-block-detail](sand-workflow:paper-figure-panel-block-detail) — 每个 section/branch 按 ORIG 画内部模块，禁止空壳或只精画一支
 - **箭头校审（t32u/t34u）**：[arrow-proofread](sand-workflow:paper-figure-arrow-proofread) — 方向、轴朝外、不压字、真元素、头够大、**长度跨空隙**（禁无故超短 stub）
 - **NN / 热图 / 参照 / 死白（t40u）**：[paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout) — 网络全拓扑禁空壳；热图 Cycles 级或同等；标注箭头尖扎 ORIG 同一物理参照且比例对齐；密图面板禁大块死白。门禁 `nn_schematic_ok` · `heatmap_grade_ok` · `arrow_referent_ok` · `whitespace_ok`
+- **线宽 / 双车 / 线束尾 / 热图构图 / Validation（t41u）**：[paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout) — ORIG 细网格，禁粗线；两车各自 1:1；RTD/温度计箭头尾接入电池线束；热图构图含 `T(x,y,z,t)`，ORIG 近正交则不另加倾斜；Validation Comparison 边框清楚。门禁 `nn_line_weight_ok` · `cars_1to1_ok` · `arrow_loom_tail_ok` · `heatmap_orig_match_ok` · `validation_panel_ok`
+- **禁止复用、串行 1:1（t37u–t41u）**：[paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1) — 不复用上一张图或上一轮重绘；一次一图；尖和尾都量；确认完当前图再画下一张。Runtime 仍只加载本技能一次
+- **Panel B 骨干箭头 1:1（t42u）**：Panel B 整张神经/模型骨干架构箭头按 ORIG 临摹。边清单只量一次（`diag/<fig>_workflow_edges.json`），再走 [workflow-edges-complete](sand-workflow:paper-figure-workflow-edges-complete) + [native-ppt-arrows](sand-workflow:paper-figure-native-ppt-arrows) + [arrow-proofread](sand-workflow:paper-figure-arrow-proofread)。门禁 `panel_b_arrows_1to1_ok`
+- **先量准再按比例画（t43u）**：一次量 ORIG（OCR 角色比、质心、gutter、箭头长度、NN 笔画/节点 px、车比例、热图分块、Panel B 块）再 px→PPT 1:1。配对 [paper-figure-ocr-proportion-layout](sand-workflow:paper-figure-ocr-proportion-layout) + [paper-figure-hierarchical-measure](sand-workflow:paper-figure-hierarchical-measure)。门禁 `proportion_measure_ok`。PASS 前须有 `diag/<fig>_ocr_proportion.json` 与 `diag/<fig>_ocr_layout.json`（或同等量测 JSON）
 - 轴朝外：[layout-gates](sand-workflow:paper-figure-layout-gates)
 - A2D：[a2d-gold-refine](sand-workflow:paper-figure-a2d-gold-refine) + `gold_bars/owner_a2d_t24u/`
 - t12–t19：MSO / OCR / textbox / chart labels / containment
 
 ## Catalog
-quality-merge · throughput · workflow-edges · native-ppt-arrows · arrow-proofread · arrow-proportion · panel-block-detail · nn-heatmap-layout · layout-gates · a2d-gold-refine · containment · textbox-adapt · chart-label-boxes · ocr-proportion · mso-fidelity · illustrator-layer-trace · scene-ui · …（Runtime 不逐条加载）
+quality-merge · throughput · workflow-edges · native-ppt-arrows · arrow-proofread · arrow-proportion · panel-block-detail · nn-heatmap-layout · forbid-reuse-1to1 · layout-gates · a2d-gold-refine · containment · textbox-adapt · chart-label-boxes · ocr-proportion · mso-fidelity · illustrator-layer-trace · scene-ui · …（Runtime 不逐条加载）

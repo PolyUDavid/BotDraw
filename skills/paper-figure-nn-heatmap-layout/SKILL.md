@@ -1,27 +1,53 @@
 ---
 name: paper-figure-nn-heatmap-layout
 description: >-
-  Use when a neural-net schematic, heatmap, callout arrow, or dense panel
-  drifts from ORIG (Daniel t40u): full topology not empty shells, Cycles-grade
-  heatmaps or equal, callout tips on the same physical referent, arrow
-  scale/alignment, and no large dead whitespace. Gates nn_schematic_ok,
-  heatmap_grade_ok, arrow_referent_ok, whitespace_ok. Locked into botdraw.
+  Use when a neural-net schematic, heatmap, callout, car, or dense panel drifts
+  from ORIG (Daniel t40u–t43u): full topology, ORIG-thin mesh, both cars 1:1,
+  loom-joined RTD/thermometer tails, ORIG heatmap composition including
+  T(x,y,z,t) with no invented tilt, clear Validation Comparison borders,
+  Panel B backbone arrows 1:1, and measure-once px→PPT proportions. Gates
+  nn_schematic_ok, heatmap_grade_ok, arrow_referent_ok, whitespace_ok,
+  nn_line_weight_ok, cars_1to1_ok, arrow_loom_tail_ok, heatmap_orig_match_ok,
+  validation_panel_ok, panel_b_arrows_1to1_ok, proportion_measure_ok.
+  Locked into botdraw.
 ---
-# paper-figure-nn-heatmap-layout（Daniel t40u）
+# paper-figure-nn-heatmap-layout（Daniel t40u · t41u · t42u · t43u）
 
-**失败类：** 网络图画成空壳、热图达不到 Cycles 级、标注箭头没扎到 ORIG 同一物理对象、箭头比例或对齐漂移、密图面板里留大块死白。
+**失败类：** 网络图画成空壳或粗线网格、热图达不到 Cycles 级或构图偏离 ORIG、标注箭头没扎到同一物理对象或尾没接入电池线束、双车不 1:1、Validation Comparison 边框不清、Panel B 神经/模型骨干箭头没有整张 1:1、未先量测就按感觉落比例、密图面板里留大块死白。
 
-金标清单：`gold_bars/fig01_nn_heatmap_arrow_whitespace_t40u/checklist.md`（只 checklist，不含主人私有截图）。
+金标清单：`gold_bars/fig01_nn_heatmap_arrow_whitespace_t40u/checklist.md`（t40u）与 `gold_bars/fig01_nn_line_arrow_car_heatmap_t41u/checklist.md`（t41u–t43u）。两份都只 checklist，不含主人私有截图，不提交大体积 orig.png。
 
-## 硬合同
+## 硬合同（t40u）
 1. **神经网络全拓扑（`nn_schematic_ok`）。** 画出 ORIG 上看得见的每一层、节点行、skip/残差和层间连线。先写 `diag/<fig>_nn_topology.json`（层名、节点数、边）。标了 "NN" 的圆角矩形、单色灰卡、没有节点的壳 = 空壳 = FAIL。拓扑跟 ORIG（谁连谁），禁止换成通用 MLP。
 2. **热图 Cycles 级或同等（`heatmap_grade_ok`）。** 色图、动态范围、空间结构对齐 ORIG。达到 Blender Cycles 观感，或同等：平滑、可辨结构。糊截图、色阶海报块、一块平涂冒充热图 = FAIL。B 槽热图仍走 [paper-figure-b-blender](sand-workflow:paper-figure-b-blender) 的 Confirmation Cycles；2D 科学热图可以用同等观感的矢量单元或高分辨率栅格。
 3. **标注箭头扎同一物理参照，并校比例与对齐（`arrow_referent_ok`）。** 每个 callout 尖落在 ORIG 的同一物理对象上（同一芯片、曲线峰、热图单元、神经元或 inset），尖心在该对象墨迹上。比例跟 ORIG：头肉眼可辨，既不巨也不发丝。杆的接近角跟 ORIG。扎到旁边空白或兄弟模块 = FAIL。长度与正交仍归 [arrow-proofread](sand-workflow:paper-figure-arrow-proofread) / [arrow-proportion](sand-workflow:paper-figure-arrow-proportion)。
 4. **密图面板禁大块死白（`whitespace_ok`）。** 密图面板内部，ORIG 有模块、标签、热图或连线的区域不得留大块空白。内容包围盒对照 ORIG 占位。面板之间的外边距和 gutter 可以留；面板内部能再塞进一个模块的空洞 = FAIL。空壳细节同时过 [panel-block-detail](sand-workflow:paper-figure-panel-block-detail)。
 
+## 硬合同（t41u）
+5. **NN 线宽跟 ORIG 细网格（`nn_line_weight_ok`）。** 神经元连线、网格和层间边用 ORIG 上量到的细笔画。粗黑杠、发胖描边、把细网格画成粗导线 = FAIL。先量笔画像素再落线。
+6. **两辆车都 1:1（`cars_1to1_ok`）。** 图上两辆车各自按自己的 ORIG 轮廓、比例、朝向和零件层级临摹。禁止一辆精画、另一辆用简化剪影或把 A 车零件挪到 B 车。金标只规定层数画法，不代替这张图的车体测量。
+7. **RTD / 温度计箭头尾接入电池线束（`arrow_loom_tail_ok`）。** 尖仍满足 `arrow_referent_ok`。尾端必须接到 ORIG 的同一束电池线（battery loom），尾心落在线束墨迹上。尾悬空、接到旁边模块、或只校了尖没校尾 = FAIL。尖和尾都要量。
+8. **热图构图跟 ORIG（`heatmap_orig_match_ok`）。** 在色级之上，分块、朝向和标注跟 ORIG。ORIG 上有的 `T(x,y,z,t)` 标签必须在。ORIG 接近正交就画近正交；禁止自作主张加倾斜透视。色图与动态范围仍归 `heatmap_grade_ok`。
+9. **Validation Comparison 边框清楚（`validation_panel_ok`）。** 该面板的边框和分栏线按 ORIG 画清：线可见、不缺边、不被热图或文字吃掉。缺边或糊边 = FAIL。
+
+## 硬合同（t42u）
+10. **Panel B 整张神经/模型骨干箭头 1:1（`panel_b_arrows_1to1_ok`）。** Panel B 里每一条神经网络或模型骨干架构箭头都按 ORIG 临摹：数量、方向、`from→to`、走线、头尾落点。禁止只画主干、用示意图箭头代替、或复用别的面板的边。
+    - **先量一次边清单。** 写入 `diag/<fig>_workflow_edges.json`（`id, from, to, kind, head, tail, panel, route`），`panel` 标出 Panel B。量完不再凭印象补边。
+    - **落笔走已锁定的三份技能：** [workflow-edges-complete](sand-workflow:paper-figure-workflow-edges-complete) + [native-ppt-arrows](sand-workflow:paper-figure-native-ppt-arrows) + [arrow-proofread](sand-workflow:paper-figure-arrow-proofread)。原生 `cxnSp`/`headEnd`，正交弯折与端点接满仍有效。
+    - 缺一条、方向反、头尾不在 ORIG 同一端点 = FAIL。
+
+## 硬合同（t43u）
+11. **先量准，再按正确比例画（`proportion_measure_ok`）。** 一次量完 ORIG，再把像素 1:1 映到 PPT。量这些：OCR 角色字号比、质心、gutter、箭头长度、NN 笔画与节点 px、两车比例、热图分块、Panel B 块。禁止目测落位或最后整页放大当修复。
+    - 配对 [paper-figure-ocr-proportion-layout](sand-workflow:paper-figure-ocr-proportion-layout) 与 [paper-figure-hierarchical-measure](sand-workflow:paper-figure-hierarchical-measure)。
+    - PASS 前必须已有 `diag/<fig>_ocr_proportion.json` 与 `diag/<fig>_ocr_layout.json`，或同等量测 JSON（`diag/<fig>_measure_coords.json` 可作补充，不能代替这两份，除非其中字段覆盖角色比、质心和 gutter，并在门禁里注明 `measure_json`）。
+    - 没有这两份（或注明的同等 JSON）就宣称 PASS = FAIL。
+
 ## 门禁
-`qa/<fig>_nn_heatmap_layout.json`：`nn_schematic_ok`, `heatmap_grade_ok`, `arrow_referent_ok`, `whitespace_ok`, `failing_ids[]`, `pass`。
-任一项 false → 不得宣称 PASS，不得上传 Drive。散文「ORIG 级」不能代替这四个字段。
+`qa/<fig>_nn_heatmap_layout.json`：`nn_schematic_ok`, `heatmap_grade_ok`, `arrow_referent_ok`, `whitespace_ok`, `nn_line_weight_ok`, `cars_1to1_ok`, `arrow_loom_tail_ok`, `heatmap_orig_match_ok`, `validation_panel_ok`, `panel_b_arrows_1to1_ok`, `proportion_measure_ok`, `measure_json[]`, `failing_ids[]`, `pass`。
+任一项 false，或缺少比例量测 JSON → 不得宣称 PASS，不得上传 Drive。散文「ORIG 级」不能代替这些字段。
 
 ## 反馈
 `user_feedback_*/t40u_nn_heatmap_arrow_whitespace/` → 本技能 + botdraw。
+`user_feedback_*/t41u_nn_line_arrow_car_heatmap/` → 线宽、双车、线束尾、热图构图、Validation 边框。
+`user_feedback_*/t42u_panel_b_arrows_1to1/` → Panel B 边清单与箭头。
+`user_feedback_*/t43u_proportion_measure/` → 先量后画。流程禁复用见 [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1)。
