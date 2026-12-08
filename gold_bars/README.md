@@ -19,6 +19,7 @@ Each archetype:
 | `fig01_nn_heatmap_arrow_whitespace_t40u` | Daniel t40u Fig01 PASS checklist only (NN topology, Cycles-grade heatmap, callout referent, dense-panel whitespace). No owner screenshots. Skill `paper-figure-nn-heatmap-layout`. |
 | `fig01_nn_line_arrow_car_heatmap_t41u` | Daniel t41u–t43u Fig01 PASS checklist only (ORIG-thin NN mesh, both cars 1:1, loom-joined arrow tails, heatmap composition, Validation borders, Panel B backbone arrows 1:1, measure-then-draw). No owner screenshots and no large orig.png. Skills `paper-figure-nn-heatmap-layout` and `paper-figure-forbid-reuse-1to1`. |
 | `fig01_arrow_bend_overlap_font_t44u` | Daniel t44u Fig01 PASS checklist only (arrow bends match measured waypoints, no stacked layers, same-role fonts). No owner screenshots and no large orig.png. Skills `paper-figure-nn-heatmap-layout` and `paper-figure-forbid-reuse-1to1`. |
+| `fig01_visual_layout_harmony_t45u` | Daniel t45u Fig01 PASS checklist only (flatten 4-scale Fourier, Sparse FBG input vs dots, shrink Guardian NN, Validation cards vs titles). No owner screenshots and no large orig.png. Skill `paper-figure-visual-layout-harmony`; t45u lock in `paper-figure-forbid-reuse-1to1`. |
 
 See skill `paper-figure-gold-bar-calibration`.
 

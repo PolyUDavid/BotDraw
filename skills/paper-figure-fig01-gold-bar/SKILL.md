@@ -34,5 +34,8 @@ Same skill plus [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forb
 ## Arrow bends, layer stack, font roles (Daniel t44u)
 PASS also needs `arrow_bend_match_ok`, `layer_overlap_ok`, and `font_role_ok`. Bent arrows match measured ORIG waypoints. Q-FLN and branch titles, ε and Closure, Cross-Gating heads, and text versus arrows do not stack. Same-role Q and ε share one size; crowded labels are adjusted. Self-check those SBS crop regions before PASS. Checklist: `gold_bars/fig01_arrow_bend_overlap_font_t44u/checklist.md` (checklist only; no large orig.png).
 
+## Visual layout harmony (Daniel t45u)
+PASS also needs `text_marker_clearance_ok`, `module_gutter_ok`, `schematic_scale_ok`, `card_title_clearance_ok`, and `visual_harmony_ok` in `qa/<fig>_visual_layout_harmony.json`. Flatten the 4-scale Fourier. Keep Sparse FBG input off the dots. Shrink Guardian NN to the measured box. Keep Validation cards clear of their titles. The t45u lock in forbid-reuse-1to1 points at [paper-figure-visual-layout-harmony](sand-workflow:paper-figure-visual-layout-harmony). Checklist: `gold_bars/fig01_visual_layout_harmony_t45u/checklist.md` (checklist only; no large orig.png).
+
 ## General
 Clearance, full OMML, arrow+tail, layered ORIG-grade UI for all panels. See botdraw locked stack (t12u MSO + t13u OCR proportion).

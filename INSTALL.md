@@ -38,6 +38,7 @@ FIG_ROOT=<onboard_root> python tools/layout_type_shape_gate.py A OnboardDemo
 - **t40u：** `paper-figure-nn-heatmap-layout`。神经网络必须是 ORIG 全拓扑，禁止空壳；热图须达 Blender Cycles 级或同等；标注箭头尖扎同一物理参照，并校比例与对齐；密图面板禁止大块死白。门禁 `nn_schematic_ok`、`heatmap_grade_ok`、`arrow_referent_ok`、`whitespace_ok`。清单 `gold_bars/fig01_nn_heatmap_arrow_whitespace_t40u/checklist.md`。
 - **t41u–t43u：** `paper-figure-nn-heatmap-layout` 与 `paper-figure-forbid-reuse-1to1`。ORIG 细 NN 网格（禁粗线）；两车各自 1:1；RTD/温度计箭头尾接入电池线束；热图构图含 `T(x,y,z,t)`，ORIG 近正交则不另加倾斜；Validation Comparison 边框清楚。禁止复用，串行 1:1，尖和尾都量，一次确认一张图。Panel B 整张神经/模型骨干箭头 1:1（边清单只量一次，再走 workflow-edges-complete、native-ppt-arrows、arrow-proofread）。先量准再 px→PPT 1:1；PASS 前须有 `diag/<fig>_ocr_proportion.json` 与 `diag/<fig>_ocr_layout.json`（或同等量测 JSON）。门禁 `nn_line_weight_ok`、`cars_1to1_ok`、`arrow_loom_tail_ok`、`heatmap_orig_match_ok`、`validation_panel_ok`、`panel_b_arrows_1to1_ok`、`proportion_measure_ok`。清单 `gold_bars/fig01_nn_line_arrow_car_heatmap_t41u/checklist.md`。Runtime 仍只加载 `botdraw` 一次。
 - **t44u：** `paper-figure-forbid-reuse-1to1` 与 `paper-figure-nn-heatmap-layout`。箭头弯折量 waypoint 跟 ORIG；禁止叠层（Q-FLN 与分支标题、ε 压进 Closure、Cross-Gating 头堆叠、字穿箭头）；同角色 Q/ε 同字号，拥挤标签调开。PASS 前自检这三类 SBS 裁切。门禁 `arrow_bend_match_ok`、`layer_overlap_ok`、`font_role_ok`。清单 `gold_bars/fig01_arrow_bend_overlap_font_t44u/checklist.md`。Runtime 仍只加载 `botdraw` 一次。
+- **t45u：** `paper-figure-visual-layout-harmony`，并由 `paper-figure-forbid-reuse-1to1` 锁住。邻近、对齐、尺度层级、间隙、长宽比、视觉重量、先摊平再堆叠。OCR 叠字通过仍可能不和谐。门禁 `text_marker_clearance_ok`、`module_gutter_ok`、`schematic_scale_ok`、`card_title_clearance_ok`、`visual_harmony_ok`。Fig01：摊平四尺度 Fourier；Sparse FBG 输入不压点；Guardian NN 缩回量到的框；Validation 卡片不吃标题。清单 `gold_bars/fig01_visual_layout_harmony_t45u/checklist.md`。Runtime 仍只加载 `botdraw` 一次。
 - **t24u–t27u：** `paper-figure-a2d-gold-refine`。质量第一（t27u）。金标 `gold_bars/owner_a2d_t24u/`。箭头外观像小三角，实现用原生 `headEnd`。
 
 ## 新 bot：自检预调试
@@ -90,7 +91,7 @@ python3 tools/spatial_ocr_pairing.py --source qa/src_boxes.json --redraw qa/redr
 python3 tools/quality_sync.py font-evidence --pdf path/to/exported.pdf
 ```
 
-## 要拷贝的技能文件夹（48）
+## 要拷贝的技能文件夹（49）
 
 - `a-ppt`
 - `advsci-endnote-polish`
@@ -136,6 +137,7 @@ python3 tools/quality_sync.py font-evidence --pdf path/to/exported.pdf
 - `paper-figure-throughput`
 - `paper-figure-type-calibration`
 - `paper-figure-unified-delivery`
+- `paper-figure-visual-layout-harmony`
 - `paper-figure-workflow-edges-complete`
 - `ppt-blender`
 - `scientific-figure-faithful-replica`
