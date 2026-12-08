@@ -46,5 +46,8 @@ PASS also needs `panel_b_branch_arrows_ok` and `recommended_card_text_clearance_
 ## FBG input and progressive heatmaps (Daniel t48u)
 PASS also needs `fbg_input_topology_ok` and `heatmap_progressive_ok`. FBG/Guardian Input sparse Δλ(t) and dashed leaders match ORIG. Both trios progress: Output T → ε → q̇ and Validation Ref → Pred → Err. Identical copy-paste heatmaps fail. The second trio still needs the t46u native arrows (`validation_inter_heatmap_arrows_ok`). This lock is not Kevin OCR t48u. Note: `gold_bars/fig01_heatmap_progressive_t48u/README.md`.
 
+## Arrows, heatmap blocks, Panel C (Daniel t49u)
+PASS also needs `recommended_fork_clean_ok`, `polyline_text_clearance_ok`, `heatmap_ppt_blocks_ok`, `guardian_nn_vertical_ok`, `validation_bullet_layout_ok`, `panel_c_rtd_box_ok`, and `chassis_triple_arrow_ok`. The Recommended fork is one stem to three cards, with no extra mid-bar or side arrowheads that read as recommendation↔recommendation. t47u's stem, T-bar, and three heads stay. Inverse Head→ECTM / Q_rev / ε_pl polylines do not cover text. Heatmaps are PPT layered 2D color-blocks with optional grain, and both trios stay progressive. Guardian NN and FBG input sit lower in the frame. Validation bullets are larger, tighter, and less airy than a loose redraw. Panel C has its own RTD/thermometer box under the car. The three Chassis arrows into the right panel are unstacked. This lock is not Kevin layout t49u. Wipe-not-reuse is unchanged. No figure rebuild. Note: `gold_bars/fig01_t49u_arrow_heatmap_panelc/README.md`. Harmony cites the clearance and vertical items; the thresholds live in nn-heatmap-layout.
+
 ## General
 Clearance, full OMML, arrow+tail, layered ORIG-grade UI for all panels. See botdraw locked stack (t12u MSO + t13u OCR proportion).

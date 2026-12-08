@@ -74,6 +74,9 @@ No object-level evidence means no page-wide waiver. A new clip or a new collisio
 ## t45u — harmony after this gate
 `shape_overlap_pass` can be true while the plate is still disharmonious: Fourier scales stacked into a tower, Sparse FBG input sitting on dots, a Guardian NN larger than its ORIG box, a Validation card eating its title. Those fail [paper-figure-visual-layout-harmony](sand-workflow:paper-figure-visual-layout-harmony) (`text_marker_clearance_ok`, `module_gutter_ok`, `schematic_scale_ok`, `card_title_clearance_ok`, `visual_harmony_ok`). Do not collapse a gutter or reuse another figure's spacing to force optical weight. This skill's IoU tests stay in force.
 
+## Daniel t49u is not this file
+This file's t49u is Kevin's same-type font and shape-overlap gate (`type_uniform_pass`, `shape_overlap_pass`, `text_shape_clear_pass`). Daniel t49u — clean Recommended T-fork, Inverse Head polyline clearance, PPT layered heatmap blocks, Guardian NN and FBG input lower in the frame, tighter Validation bullets, Panel C RTD box, unstacked chassis arrows — lives in [paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout). Do not retune `TYPE_RATIO_MAX` or the IoU thresholds here for that feedback.
+
 ## Anti-patterns
 - Per-string font tweaks that break role uniformity
 - Office overlap=OK while cards/icons still collide in preview
