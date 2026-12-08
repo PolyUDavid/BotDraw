@@ -20,6 +20,7 @@ English: a standalone skill pack that traces paper figures 1:1 into editable pur
 - **t126：** `@botdraw` 在 `paper-figure-scene-ui` 之后加载 `paper-figure-illustrator-layer-trace`（Illustrator 图层临摹 / z-order / 多 path 图标 → 纯矢量 A-PPT；金标 `gold_bars/asset_icons_row`）。
 - **t12u–t19u（Daniel）：** 下一台 bot 只加载 `botdraw` 即复现锁定栈：`paper-figure-mso-pptx-fidelity`（t12u MSO）、`paper-figure-ocr-proportion-layout`（t13u OCR 比例与布局）、`paper-figure-textbox-adapt`（t17u 文字框自适应）、`paper-figure-chart-label-boxes`（t18u 图表标注框）、`paper-figure-box-containment`（t19u 子框入父框）、`paper-figure-native-ppt-arrows`（t19u 原生 PPT 箭头）。
 - **t22u：** `paper-figure-throughput`。Runtime 只加载 `botdraw` 一次（Catalog 是验收细则，不是每图逐条 Skill）；measure-once → build → gate → SBS。
+- **t23u：** `paper-figure-workflow-edges-complete`。ORIG 的箭头、连线、分叉都要在；先写边清单再一次画原生连接线。文字不叠不能代替边完整（失败类：字过了、箭头烧掉）。
 
 安装步骤见 [INSTALL.md](INSTALL.md)。技能关系见 [docs/OVERVIEW.md](docs/OVERVIEW.md)。本地 Cursor 粘贴提示词见 [docs/MASTER_PROMPT_zh.md](docs/MASTER_PROMPT_zh.md)（对话里 `@botdraw`）。
 
@@ -27,7 +28,7 @@ English: a standalone skill pack that traces paper figures 1:1 into editable pur
 
 | 文件夹 | 一句话职责 |
 | --- | --- |
-| `botdraw` | 主入口。Runtime 只加载本技能一次即复现锁定栈（t12–t19 + t22u throughput）。Catalog 是验收细则，不是每图逐条 Skill。 |
+| `botdraw` | 主入口。Runtime 只加载本技能一次即复现锁定栈（t12–t19、t22u throughput、t23u 工作流边完整）。Catalog 是验收细则，不是每图逐条 Skill。 |
 | `internaldraw` | 历史别名，指向 `botdraw`（含 gold-bar、media-slot-harmony 与 t12–t19）。新对话请用 botdraw。 |
 | `internaldraw-2` | 历史别名，指向 `botdraw`（与 `internaldraw` 同一套门禁，含 gold-bar、media-slot-harmony 与 t12–t19）。 |
 | `getting-started` | 新 bot 首次对话：问清语言、Drive、期刊与风格参考。用户图之前先过 onboard selftest。 |
@@ -38,13 +39,14 @@ English: a standalone skill pack that traces paper figures 1:1 into editable pur
 | `paper-figure-spatial-ocr-pairing` | 位置、方向、一对一 OCR。不改 t48u 历史 PASS，也不把未配行算成完整。 |
 | `paper-figure-semantic-overlap-exceptions` | 源图科学叠放另账。原测量 FAIL 保留，不写成测得 PASS。 |
 | `paper-figure-unified-delivery` | 显式 `out_A`/`out_B`、原子写入、SHA/CRC。缺 B 不回退 A。远端没有 hash 字段则 UNKNOWN。 |
-| `paper-figure-quality-merge` | 总闸。t12–t19 与 t22u throughput 以 `botdraw` 为准；Runtime 只加载 botdraw 一次。散文「精致」不可单独 PASS。 |
+| `paper-figure-quality-merge` | 总闸。t12–t19、t22u throughput、t23u 边完整以 `botdraw` 为准；Runtime 只加载 botdraw 一次。文字门禁不能代替边完整。 |
 | `paper-figure-throughput` | t22u：Runtime 只加载 botdraw 一次；measure-once → build → gate → SBS；同失败类最多两次全量重画。 |
+| `paper-figure-workflow-edges-complete` | t23u：ORIG 每条工作流边都要在；量完边清单再一次画原生连接线；缺箭头/分叉即 FAIL。 |
 | `paper-figure-gold-bar-calibration` | 跨 bot 精致度主标准：`gold_bars/` 裁切 + checklist。禁散文单独 PASS。 |
 | `paper-figure-fig01-gold-bar` | ConsensusRetNet Fig01 外观金线；Fig02–10 同一标准；UI 对照 gold_bars。 |
 | `paper-figure-full-omml` | 全真可编辑 OMML，且 Fallback 预览要像 ORIG 的 LaTeX。 |
 | `paper-figure-arrow-proportion` | 有向边禁裸三角与巨头；MSO 交付以原生 PPT `headEnd` 为准（`paper-figure-native-ppt-arrows`）。 |
-| `paper-figure-native-ppt-arrows` | t19u：有向边用 PPT 原生 `a:ln` + `headEnd`/`tailEnd`；禁三角 shape 拼线。 |
+| `paper-figure-native-ppt-arrows` | t19u：有向边用 PPT 原生 `a:ln` + `headEnd`/`tailEnd`；禁三角 shape 拼线。配合 t23u：边清单量完一次落盘。 |
 | `paper-figure-media-slot-harmony` | t58u：边画边自检叠字与裁半；媒体槽必须完整；优先完整 ORIG 裁切，必要时 AI 局部补槽。 |
 | `paper-figure-scene-ui` | 每图强制精致分层 UI。大脑强制层；icon SBS vs gold_bar；`scene_ui.json` 必含 gold_bar 字段；媒体槽完整（t58u）。 |
 | `paper-figure-illustrator-layer-trace` | t126：Illustrator 图层临摹（named layers、z-order back→front、多 path 图标）→ 纯矢量 A-PPT；先写 reconstruction_spec。金标 `gold_bars/asset_icons_row`。 |
@@ -70,7 +72,7 @@ English: a standalone skill pack that traces paper figures 1:1 into editable pur
 | `vector-ui-overlay-stack` | OCR 叠齐 + 多层矢量 UI；Designer→Drawer→Reviewer→Corrector 逐区过闸。 |
 | `advsci-endnote-polish` | Advanced Science 文献核实、排版、润色与 EndNote（稿件技能，不是插图绘制）。 |
 
-共 42 个技能文件夹，每个里面一份 `SKILL.md`。质量同步的差异与仍未自动化的部分见 [docs/QUALITY_SYNC_GAP_MATRIX.md](docs/QUALITY_SYNC_GAP_MATRIX.md) 与 [docs/QUALITY_SYNC.md](docs/QUALITY_SYNC.md)。
+共 43 个技能文件夹，每个里面一份 `SKILL.md`。质量同步的差异与仍未自动化的部分见 [docs/QUALITY_SYNC_GAP_MATRIX.md](docs/QUALITY_SYNC_GAP_MATRIX.md) 与 [docs/QUALITY_SYNC.md](docs/QUALITY_SYNC.md)。
 
 ## t53u/t54u 金标（gold bar）
 

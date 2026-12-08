@@ -31,6 +31,7 @@ FIG_ROOT=<onboard_root> python tools/layout_type_shape_gate.py A OnboardDemo
 - **t126：** `@botdraw` 在 `paper-figure-scene-ui` 之后加载 `paper-figure-illustrator-layer-trace`（Illustrator 图层临摹 → 纯矢量 A-PPT；金标 `gold_bars/asset_icons_row`）。
 - **t12u–t19u（Daniel）：** 只加载 `botdraw` 即复现锁定栈：`paper-figure-mso-pptx-fidelity`、`paper-figure-ocr-proportion-layout`、`paper-figure-textbox-adapt`、`paper-figure-chart-label-boxes`、`paper-figure-box-containment`、`paper-figure-native-ppt-arrows`。
 - **t22u：** `paper-figure-throughput`。Runtime 只加载 `botdraw` 一次；Catalog 按需读，不在每图上逐条 Skill。
+- **t23u：** `paper-figure-workflow-edges-complete`。ORIG 箭头、连线、分叉都要在；量完边清单再一次画原生连接线。文字不叠不能代替边完整。
 
 ## 新 bot：自检预调试
 
@@ -82,7 +83,7 @@ python3 tools/spatial_ocr_pairing.py --source qa/src_boxes.json --redraw qa/redr
 python3 tools/quality_sync.py font-evidence --pdf path/to/exported.pdf
 ```
 
-## 要拷贝的技能文件夹（42）
+## 要拷贝的技能文件夹（43）
 
 - `a-ppt`
 - `advsci-endnote-polish`
@@ -123,6 +124,7 @@ python3 tools/quality_sync.py font-evidence --pdf path/to/exported.pdf
 - `paper-figure-throughput`
 - `paper-figure-type-calibration`
 - `paper-figure-unified-delivery`
+- `paper-figure-workflow-edges-complete`
 - `ppt-blender`
 - `scientific-figure-faithful-replica`
 - `vector-ui-overlay-stack`

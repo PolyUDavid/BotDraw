@@ -39,6 +39,7 @@ DANIEL_FOLDERS = (
     "paper-figure-box-containment",
     "paper-figure-native-ppt-arrows",
     "paper-figure-throughput",
+    "paper-figure-workflow-edges-complete",
 )
 
 DANIEL_FOLDER_FILES = (
@@ -46,15 +47,16 @@ DANIEL_FOLDER_FILES = (
     "INSTALL.md",
 )
 
-# Short names in the locked runtime entry and quality-merge summary.
+# Short names shared by the locked runtime entry and the quality-merge summary.
 DANIEL_SHORT = (
-    "mso-pptx-fidelity",
-    "ocr-proportion-layout",
+    "throughput",
+    "workflow-edges-complete",
+    "native-ppt-arrows",
     "textbox-adapt",
     "chart-label-boxes",
-    "box-containment",
-    "native-ppt-arrows",
-    "throughput",
+    "ocr-proportion",
+    "mso-fidelity",
+    "containment",
 )
 
 DANIEL_SHORT_FILES = (
@@ -62,37 +64,38 @@ DANIEL_SHORT_FILES = (
     "skills/paper-figure-quality-merge/SKILL.md",
 )
 
-# Catalog line in botdraw (t22u): copy/training order, not a per-figure ritual.
+# Catalog line in botdraw (t23u): copy/training order, not a per-figure ritual.
 CATALOG_ORDER = (
-    "onboard-selftest",
+    "onboard",
     "botdraw",
     "quality-merge",
     "throughput",
+    "workflow-edges-complete",
     "data-provenance",
-    "gold-bar-calibration",
-    "media-slot-harmony",
+    "gold-bar",
+    "media-slot",
     "fig01-gold-bar",
     "full-omml",
-    "source-symbol-audit",
+    "source-symbol",
     "arrow-proportion",
     "native-ppt-arrows",
     "scene-ui",
-    "illustrator-layer-trace",
+    "illustrator-trace",
     "type-calibration",
-    "text-layout-clearance",
-    "ocr-proportion-layout",
-    "mso-pptx-fidelity",
+    "text-clearance",
+    "ocr-proportion",
+    "mso-fidelity",
     "textbox-adapt",
     "chart-label-boxes",
     "box-containment",
-    "font-renderer-proof",
+    "font-proof",
     "layout-distribution",
-    "semantic-overlap-exceptions",
-    "spatial-ocr-pairing",
-    "layout-gates (+2)",
-    "hierarchical-measure",
-    "dense-region",
-    "indistinguishable-gate",
+    "semantic-overlap",
+    "spatial-ocr",
+    "layout-gates",
+    "hierarchical",
+    "dense",
+    "indistinguishable",
     "a-ppt",
     "b-blender",
     "unified-delivery",
@@ -129,11 +132,13 @@ LOAD_ORDER = (
 )
 
 HARD_STANDARDS = (
-    "真 OMML",
+    "OMML",
     "原生箭头",
-    "gold-bar-calibration",
-    "illustrator-layer-trace",
+    "工作流边完整",
+    "gold-bar",
+    "illustrator-trace",
     "t22u",
+    "t23u",
     "Runtime",
     "Catalog",
 )
@@ -184,15 +189,21 @@ def wiring_errors(root: Path) -> list[str]:
         for slug in DANIEL_SHORT:
             if slug not in text:
                 errors.append(f"{relative} does not reference {slug}")
-        if "paper-figure-throughput" not in text:
-            errors.append(f"{relative} does not reference paper-figure-throughput")
-    throughput = root / "skills" / "paper-figure-throughput" / "SKILL.md"
-    if not throughput.is_file():
-        errors.append("missing skills/paper-figure-throughput/SKILL.md")
-    else:
-        front = throughput.read_text(encoding="utf-8").split("---", 2)[1]
-        if "name: paper-figure-throughput" not in front:
-            errors.append("frontmatter name mismatch for paper-figure-throughput")
+    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete"):
+        skill = root / "skills" / slug / "SKILL.md"
+        if not skill.is_file():
+            errors.append(f"missing skills/{slug}/SKILL.md")
+            continue
+        front = skill.read_text(encoding="utf-8").split("---", 2)[1]
+        if f"name: {slug}" not in front:
+            errors.append(f"frontmatter name mismatch for {slug}")
+    try:
+        botdraw_text = _read(root, "skills/botdraw/SKILL.md")
+    except FileNotFoundError:
+        botdraw_text = ""
+    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete"):
+        if slug not in botdraw_text:
+            errors.append(f"skills/botdraw/SKILL.md does not reference {slug}")
     for relative in ORDER_FILES:
         try:
             text = _read(root, relative)
