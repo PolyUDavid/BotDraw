@@ -33,6 +33,7 @@ FIG_ROOT=<onboard_root> python tools/layout_type_shape_gate.py A OnboardDemo
 - **t22u：** `paper-figure-throughput`。Runtime 只加载 `botdraw` 一次；Catalog 按需读，不在每图上逐条 Skill。
 - **t23u：** `paper-figure-workflow-edges-complete`。ORIG 箭头、连线、分叉都要在；量完边清单再一次画原生连接线。文字不叠不能代替边完整。
 - **t29u：** 箭头优先正交弯折、端点接满、少斜线；原生 `headEnd` 不变。
+- **t32u：** `paper-figure-arrow-proofread`。校审方向对齐 ORIG、轴尖朝外、不压字、原生头够大。见 `gold_bars/owner_a2d_t24u/meta/T32U_ARROW_PROOFREAD.md`。
 - **t24u–t27u：** `paper-figure-a2d-gold-refine`。质量第一（t27u）。金标 `gold_bars/owner_a2d_t24u/`。箭头外观像小三角，实现用原生 `headEnd`。
 
 ## 新 bot：自检预调试
@@ -85,7 +86,7 @@ python3 tools/spatial_ocr_pairing.py --source qa/src_boxes.json --redraw qa/redr
 python3 tools/quality_sync.py font-evidence --pdf path/to/exported.pdf
 ```
 
-## 要拷贝的技能文件夹（44）
+## 要拷贝的技能文件夹（45）
 
 - `a-ppt`
 - `advsci-endnote-polish`
@@ -96,6 +97,7 @@ python3 tools/quality_sync.py font-evidence --pdf path/to/exported.pdf
 - `paper-figure-a-ppt`
 - `paper-figure-a2d-gold-refine`
 - `paper-figure-arrow-proportion`
+- `paper-figure-arrow-proofread`
 - `paper-figure-b-blender`
 - `paper-figure-box-containment`
 - `paper-figure-chart-label-boxes`
