@@ -114,8 +114,10 @@ LOAD_ORDER = (
 
 HARD_STANDARDS = (
     "t27u",
+    "t29u",
     "质量好",
-    "原生箭头",
+    "正交弯折",
+    "端点接满",
     "边完整",
     "a2d-gold-refine",
     "gold_bars/owner_a2d_t24u",
