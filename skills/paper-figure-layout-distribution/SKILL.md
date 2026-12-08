@@ -4,7 +4,8 @@ description: >-
   Use when paper-figure fonts look uneven within a type, graphics overlap (叠图),
   or layout spacing looks arbitrary: same-role type lock, shape/graphic
   clearance, ORIG gutters — Kevin t49u hard gate with
-  tools/layout_type_shape_gate.py.
+  tools/layout_type_shape_gate.py. t45u disharmony (stacked peers, oversized
+  schematics, text on markers, cards over titles) is visual-layout-harmony.
 ---
 # Paper figure layout distribution (Kevin t49u)
 
@@ -69,6 +70,9 @@ python3 tools/quality_sync.py review-semantic --report qa/<fig>_overlap_raw.json
 ```
 
 No object-level evidence means no page-wide waiver. A new clip or a new collision is still a real fix. The counterexample is a second finding that stays in `unexcepted_finding_ids`.
+
+## t45u — harmony after this gate
+`shape_overlap_pass` can be true while the plate is still disharmonious: Fourier scales stacked into a tower, Sparse FBG input sitting on dots, a Guardian NN larger than its ORIG box, a Validation card eating its title. Those fail [paper-figure-visual-layout-harmony](sand-workflow:paper-figure-visual-layout-harmony) (`text_marker_clearance_ok`, `module_gutter_ok`, `schematic_scale_ok`, `card_title_clearance_ok`, `visual_harmony_ok`). Do not collapse a gutter or reuse another figure's spacing to force optical weight. This skill's IoU tests stay in force.
 
 ## Anti-patterns
 - Per-string font tweaks that break role uniformity

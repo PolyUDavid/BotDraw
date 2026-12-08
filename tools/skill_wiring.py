@@ -42,6 +42,7 @@ DANIEL_FOLDERS = (
     "paper-figure-panel-block-detail",
     "paper-figure-nn-heatmap-layout",
     "paper-figure-forbid-reuse-1to1",
+    "paper-figure-visual-layout-harmony",
     "paper-figure-throughput",
     "paper-figure-workflow-edges-complete",
     "paper-figure-a2d-gold-refine",
@@ -62,6 +63,7 @@ DANIEL_SHORT = (
     "panel-block-detail",
     "nn-heatmap-layout",
     "forbid-reuse-1to1",
+    "visual-layout-harmony",
     "textbox-adapt",
     "chart-label-boxes",
     "ocr-proportion",
@@ -86,6 +88,7 @@ CATALOG_ORDER = (
     "panel-block-detail",
     "nn-heatmap-layout",
     "forbid-reuse-1to1",
+    "visual-layout-harmony",
     "layout-gates",
     "a2d-gold-refine",
     "containment",
@@ -135,6 +138,7 @@ HARD_STANDARDS = (
     "t42u",
     "t43u",
     "t44u",
+    "t45u",
     "质量好",
     "正交弯折",
     "端点接满",
@@ -191,7 +195,7 @@ def wiring_errors(root: Path) -> list[str]:
         for slug in DANIEL_SHORT:
             if slug not in text:
                 errors.append(f"{relative} does not reference {slug}")
-    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete", "paper-figure-a2d-gold-refine", "paper-figure-arrow-proofread", "paper-figure-panel-block-detail", "paper-figure-nn-heatmap-layout", "paper-figure-forbid-reuse-1to1"):
+    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete", "paper-figure-a2d-gold-refine", "paper-figure-arrow-proofread", "paper-figure-panel-block-detail", "paper-figure-nn-heatmap-layout", "paper-figure-forbid-reuse-1to1", "paper-figure-visual-layout-harmony"):
         skill = root / "skills" / slug / "SKILL.md"
         if not skill.is_file():
             errors.append(f"missing skills/{slug}/SKILL.md")
@@ -203,7 +207,7 @@ def wiring_errors(root: Path) -> list[str]:
         botdraw_text = _read(root, "skills/botdraw/SKILL.md")
     except FileNotFoundError:
         botdraw_text = ""
-    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete", "paper-figure-a2d-gold-refine", "paper-figure-arrow-proofread", "paper-figure-panel-block-detail", "paper-figure-nn-heatmap-layout", "paper-figure-forbid-reuse-1to1"):
+    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete", "paper-figure-a2d-gold-refine", "paper-figure-arrow-proofread", "paper-figure-panel-block-detail", "paper-figure-nn-heatmap-layout", "paper-figure-forbid-reuse-1to1", "paper-figure-visual-layout-harmony"):
         if slug not in botdraw_text:
             errors.append(f"skills/botdraw/SKILL.md does not reference {slug}")
     for relative in ORDER_FILES:
