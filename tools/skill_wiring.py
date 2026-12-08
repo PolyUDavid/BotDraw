@@ -43,6 +43,7 @@ DANIEL_FOLDERS = (
     "paper-figure-nn-heatmap-layout",
     "paper-figure-forbid-reuse-1to1",
     "paper-figure-visual-layout-harmony",
+    "paper-figure-scientific-layout-theory",
     "paper-figure-throughput",
     "paper-figure-workflow-edges-complete",
     "paper-figure-a2d-gold-refine",
@@ -64,6 +65,7 @@ DANIEL_SHORT = (
     "nn-heatmap-layout",
     "forbid-reuse-1to1",
     "visual-layout-harmony",
+    "scientific-layout-theory",
     "textbox-adapt",
     "chart-label-boxes",
     "ocr-proportion",
@@ -89,6 +91,7 @@ CATALOG_ORDER = (
     "nn-heatmap-layout",
     "forbid-reuse-1to1",
     "visual-layout-harmony",
+    "scientific-layout-theory",
     "layout-gates",
     "a2d-gold-refine",
     "containment",
@@ -143,6 +146,8 @@ HARD_STANDARDS = (
     "t47u",
     "t48u",
     "t49u",
+    "t50u",
+    "t51u",
     "质量好",
     "正交弯折",
     "端点接满",
@@ -199,7 +204,7 @@ def wiring_errors(root: Path) -> list[str]:
         for slug in DANIEL_SHORT:
             if slug not in text:
                 errors.append(f"{relative} does not reference {slug}")
-    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete", "paper-figure-a2d-gold-refine", "paper-figure-arrow-proofread", "paper-figure-panel-block-detail", "paper-figure-nn-heatmap-layout", "paper-figure-forbid-reuse-1to1", "paper-figure-visual-layout-harmony"):
+    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete", "paper-figure-a2d-gold-refine", "paper-figure-arrow-proofread", "paper-figure-panel-block-detail", "paper-figure-nn-heatmap-layout", "paper-figure-forbid-reuse-1to1", "paper-figure-visual-layout-harmony", "paper-figure-scientific-layout-theory"):
         skill = root / "skills" / slug / "SKILL.md"
         if not skill.is_file():
             errors.append(f"missing skills/{slug}/SKILL.md")
@@ -211,7 +216,7 @@ def wiring_errors(root: Path) -> list[str]:
         botdraw_text = _read(root, "skills/botdraw/SKILL.md")
     except FileNotFoundError:
         botdraw_text = ""
-    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete", "paper-figure-a2d-gold-refine", "paper-figure-arrow-proofread", "paper-figure-panel-block-detail", "paper-figure-nn-heatmap-layout", "paper-figure-forbid-reuse-1to1", "paper-figure-visual-layout-harmony"):
+    for slug in ("paper-figure-throughput", "paper-figure-workflow-edges-complete", "paper-figure-a2d-gold-refine", "paper-figure-arrow-proofread", "paper-figure-panel-block-detail", "paper-figure-nn-heatmap-layout", "paper-figure-forbid-reuse-1to1", "paper-figure-visual-layout-harmony", "paper-figure-scientific-layout-theory"):
         if slug not in botdraw_text:
             errors.append(f"skills/botdraw/SKILL.md does not reference {slug}")
     for relative in ORDER_FILES:
@@ -258,4 +263,37 @@ def wiring_errors(root: Path) -> list[str]:
             errors.append("layout-gates-2 YAML name changed; keep loading it by folder path")
     else:
         errors.append("missing skills/paper-figure-layout-gates-2/SKILL.md")
+    for rel in (
+        "gold_bars/fig01_validation_scale_layout_t50u/README.md",
+        "gold_bars/fig01_chassis_callout_tips_t51u/README.md",
+    ):
+        if not (root / rel).is_file():
+            errors.append(f"missing {rel}")
+    cite = {
+        "skills/paper-figure-visual-layout-harmony/SKILL.md": (
+            "sibling_panel_scale_ok",
+            "t50u",
+        ),
+        "skills/paper-figure-nn-heatmap-layout/SKILL.md": (
+            "chassis_callout_tip_ok",
+            "t51u",
+        ),
+        "skills/paper-figure-forbid-reuse-1to1/SKILL.md": (
+            "chassis_callout_tip_ok",
+            "t51u",
+        ),
+        "skills/botdraw/SKILL.md": (
+            "chassis_callout_tip_ok",
+            "sibling_panel_scale_ok",
+        ),
+    }
+    for rel, needles in cite.items():
+        try:
+            text = _read(root, rel)
+        except FileNotFoundError:
+            errors.append(f"missing {rel}")
+            continue
+        for needle in needles:
+            if needle not in text:
+                errors.append(f"{rel} does not reference {needle}")
     return errors

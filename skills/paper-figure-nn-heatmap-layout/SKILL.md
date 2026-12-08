@@ -2,7 +2,7 @@
 name: paper-figure-nn-heatmap-layout
 description: >-
   Use when a neural-net schematic, heatmap, callout, car, or dense panel drifts
-  from ORIG (Daniel t40u–t44u, t46u, t48u, t49u): full topology, ORIG-thin mesh,
+  from ORIG (Daniel t40u–t44u, t46u, t48u, t49u, t51u): full topology, ORIG-thin mesh,
   both cars 1:1, loom-joined RTD/thermometer tails, ORIG heatmap composition
   including T(x,y,z,t) with no invented tilt, clear Validation Comparison
   borders, Panel B backbone arrows 1:1, measure-once px→PPT proportions,
@@ -15,7 +15,9 @@ description: >-
   PPT layered 2D heatmap blocks with optional grain, Guardian NN and FBG
   input lower in the frame, larger tighter Validation bullets, an independent
   Panel C RTD/thermometer box under the car, and unstacked Chassis arrows
-  to the right panel. Gates nn_schematic_ok, heatmap_grade_ok,
+  to the right panel. Panel A RTD, multi-point T, and sparse ε callouts
+  tip on measured ORIG sensor or fibre loci (chassis_callout_tip_ok), with
+  tip centroids in the measure JSON, not on a vague surface. Gates nn_schematic_ok, heatmap_grade_ok,
   arrow_referent_ok, whitespace_ok, nn_line_weight_ok, cars_1to1_ok,
   arrow_loom_tail_ok, heatmap_orig_match_ok, validation_panel_ok,
   panel_b_arrows_1to1_ok, proportion_measure_ok, arrow_bend_match_ok,
@@ -24,15 +26,15 @@ description: >-
   whitespace_ratio_ok, sibling_edge_ok, fbg_input_topology_ok,
   heatmap_progressive_ok, recommended_fork_clean_ok,
   polyline_text_clearance_ok, heatmap_ppt_blocks_ok, guardian_nn_vertical_ok,
-  validation_bullet_layout_ok, panel_c_rtd_box_ok, chassis_triple_arrow_ok.
-  Locked into botdraw. Kevin OCR t48u and Kevin layout t49u are different
+  validation_bullet_layout_ok, panel_c_rtd_box_ok, chassis_triple_arrow_ok,
+  chassis_callout_tip_ok. Locked into botdraw. Kevin OCR t48u and Kevin layout t49u are different
   gates and stay.
 ---
-# paper-figure-nn-heatmap-layout（Daniel t40u · t41u · t42u · t43u · t44u · t46u · t48u · t49u）
+# paper-figure-nn-heatmap-layout（Daniel t40u · t41u · t42u · t43u · t44u · t46u · t48u · t49u · t51u）
 
-**失败类：** 网络图画成空壳或粗线网格、热图达不到 Cycles 级或构图偏离 ORIG、标注箭头没扎到同一物理对象或尾没接入电池线束、双车不 1:1、Validation Comparison 边框不清、Panel B 神经/模型骨干箭头没有整张 1:1、未先量测就按感觉落比例、箭头弯折不跟 ORIG、层叠在一起、同角色字号不齐或标签挤死、密图面板里留大块死白。t46u 再加：Guardian NN 与三张热图的留白比偏离 ORIG、Validation 的 Ref/Pred/Err 之间没有原生箭头或被高空柱隔开、NN 网格加粗到难看、Chassis 箭头尖不清楚、Chassis / interrogator / cycler / NN 的硬件箭头清单不 1:1。t48u 再加：FBG/Guardian Input 的稀疏 Δλ(t) 或虚线引线不跟 ORIG、Output 的 T/ε/q̇ 或 Validation 的 Ref/Pred/Err 不是循序渐进、两张热图是同一块复制粘贴。Daniel t49u 再加：Recommended 分叉多出中杠或侧边箭头、读成 recommendation↔recommendation；Inverse Head→ECTM / Q_rev / ε_pl 折线压字；热图不是 PPT 分层二维色块；Guardian NN 或 FBG input 浮在画框上部；Validation 子弹偏小、偏松、留白过多；Panel C 车下没有独立 RTD/温度计盒子；Chassis 到右侧面板的三支箭头叠成一根。
+**失败类：** 网络图画成空壳或粗线网格、热图达不到 Cycles 级或构图偏离 ORIG、标注箭头没扎到同一物理对象或尾没接入电池线束、双车不 1:1、Validation Comparison 边框不清、Panel B 神经/模型骨干箭头没有整张 1:1、未先量测就按感觉落比例、箭头弯折不跟 ORIG、层叠在一起、同角色字号不齐或标签挤死、密图面板里留大块死白。t46u 再加：Guardian NN 与三张热图的留白比偏离 ORIG、Validation 的 Ref/Pred/Err 之间没有原生箭头或被高空柱隔开、NN 网格加粗到难看、Chassis 箭头尖不清楚、Chassis / interrogator / cycler / NN 的硬件箭头清单不 1:1。t48u 再加：FBG/Guardian Input 的稀疏 Δλ(t) 或虚线引线不跟 ORIG、Output 的 T/ε/q̇ 或 Validation 的 Ref/Pred/Err 不是循序渐进、两张热图是同一块复制粘贴。Daniel t49u 再加：Recommended 分叉多出中杠或侧边箭头、读成 recommendation↔recommendation；Inverse Head→ECTM / Q_rev / ε_pl 折线压字；热图不是 PPT 分层二维色块；Guardian NN 或 FBG input 浮在画框上部；Validation 子弹偏小、偏松、留白过多；Panel C 车下没有独立 RTD/温度计盒子；Chassis 到右侧面板的三支箭头叠成一根。t51u 再加：Panel A 的 RTD、多点 T 或稀疏 ε 尖落在机箱表面、光纤中段或一整块区域上，而不是量到的那一个传感器或光纤点；尖心质心没有写入量测 JSON。
 
-金标：`gold_bars/fig01_nn_heatmap_arrow_whitespace_t40u/checklist.md`（t40u）、`gold_bars/fig01_nn_line_arrow_car_heatmap_t41u/checklist.md`（t41u–t43u）、`gold_bars/fig01_arrow_bend_overlap_font_t44u/checklist.md`（t44u）、`gold_bars/fig01_nn_whitespace_arrow_t46u/README.md`（t46u）、`gold_bars/fig01_heatmap_progressive_t48u/README.md`（t48u）、`gold_bars/fig01_t49u_arrow_heatmap_panelc/README.md`（Daniel t49u）。都只文字，不含主人私有截图，不提交大体积 orig.png。t47u 的 Elastic-strain T 形分叉不在本文件另写阈值，见 [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1)；Daniel t49u 只加「一根茎、禁止多余箭头」，不替换 t47u。Kevin 的 OCR 叠字 t48u（`qa/<fig>_ocr_font_overlap.json`）和 Kevin 的同类型字号与叠图 t49u（`qa/<fig>_layout_type_shape.json`）是另外两道门，本文件不改写它们。
+金标：`gold_bars/fig01_nn_heatmap_arrow_whitespace_t40u/checklist.md`（t40u）、`gold_bars/fig01_nn_line_arrow_car_heatmap_t41u/checklist.md`（t41u–t43u）、`gold_bars/fig01_arrow_bend_overlap_font_t44u/checklist.md`（t44u）、`gold_bars/fig01_nn_whitespace_arrow_t46u/README.md`（t46u）、`gold_bars/fig01_heatmap_progressive_t48u/README.md`（t48u）、`gold_bars/fig01_t49u_arrow_heatmap_panelc/README.md`（Daniel t49u）、`gold_bars/fig01_chassis_callout_tips_t51u/README.md`（t51u）。都只文字，不含主人私有截图，不提交大体积 orig.png。不重建图。t47u 的 Elastic-strain T 形分叉不在本文件另写阈值，见 [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1)；Daniel t49u 只加「一根茎、禁止多余箭头」，不替换 t47u。Kevin 的 OCR 叠字 t48u（`qa/<fig>_ocr_font_overlap.json`）和 Kevin 的同类型字号与叠图 t49u（`qa/<fig>_layout_type_shape.json`）是另外两道门，本文件不改写它们。
 
 ## 硬合同（t40u）
 1. **神经网络全拓扑（`nn_schematic_ok`）。** 画出 ORIG 上看得见的每一层、节点行、skip/残差和层间连线。先写 `diag/<fig>_nn_topology.json`（层名、节点数、边）。标了 "NN" 的圆角矩形、单色灰卡、没有节点的壳 = 空壳 = FAIL。拓扑跟 ORIG（谁连谁），禁止换成通用 MLP。
@@ -104,9 +106,22 @@ description: >-
 32. **Chassis 到右侧面板的三支箭头不叠在一起（`chassis_triple_arrow_ok`）。** 从 Chassis 指向右侧面板的三支箭头各自有尾、有头、有自己的杆。禁止三支叠成一根杆或一个箭头。杆可以共用离开 Chassis 的短引出段，之后必须分开；沿程重合 = 叠在一起 = FAIL。少一支、并成一支、或三个头落在同一点而 ORIG 是三个落点 = FAIL。三个目标从这一张 ORIG 量，不在本锁里另起名字。写入边清单，`kind: chassis_right_panel`，三条都在。t46u 的 `panel_b_hardware_arrows_ok` 仍然单独有效。没有这三支时写 `chassis_right_panel: absent`。
 33. **PASS 前 SBS。** 七处各做 SBS：Recommended 分叉、Inverse Head 折线、热图色块、Guardian/FBG 高低、Validation 子弹、Panel C 的 RTD 盒、Chassis 三支箭头。`sbs_regions[]` 增加 `kind`: `recommended_fork` | `inverse_polyline` | `heatmap_blocks` | `guardian_vertical` | `validation_bullets` | `panel_c_rtd` | `chassis_triple`。缺一类，对应 t49u 门禁为 false。t44u–t48u 已有的裁切种类仍然要有。
 
+## 硬合同（Daniel t51u）
+t40u–t49u 的门禁全部保留。本条不代替 `arrow_referent_ok`（任何 callout 仍扎同一物理对象）、`arrow_loom_tail_ok`（尾仍接线束）、`panel_b_hardware_arrows_ok`（Panel B 硬件尖）、`panel_c_rtd_box_ok`（车下的盒子）或 `chassis_triple_arrow_ok`（三支不叠）。禁止复用不在这里改写。不重建图。
+
+34. **Panel A 的 RTD / 多点 T / 稀疏 ε 尖落在量到的传感器或光纤点上（`chassis_callout_tip_ok`）。** 只锁 Panel A 的这三类 callout。尖心必须落在这一张 ORIG 上量到的那一个传感器或光纤点，不是含糊的表面：机箱外壳、结构面、面板内部、光纤中段、或只写「在 chassis 上」。
+    - 量测写入 `diag/<fig>_chassis_callout_tips.json`，并把该路径列入 `qa/<fig>_nn_heatmap_layout.json` 的 `measure_json[]`。没有这份清单就宣称本项 PASS = FAIL。
+    - 每一行：`id`, `panel: "A"`, `kind`（`rtd` | `multi_point_t` | `sparse_eps`）, `locus_id`, `locus_class`（`sensor` | `fibre`）, `orig_tip_centroid` `{x,y}`, `redraw_tip_centroid` `{x,y}`。坐标是 ORIG 像素。
+    - `locus_id` 点名一个传感器或一个光纤点。裸的表面词（chassis、surface、body、panel、region、structure，或没有点名的 fibre span）不是 locus。
+    - 两个质心都在该点的墨迹上，不在周围表面的墨迹上。`|redraw − orig| ≤ max(4 px, 0.35 × 该点直径)`。
+    - 行数跟 ORIG 的这三类 callout 一致。少一条、多一条、或尖落到旁边的表面 = FAIL。
+    - 没有这三类 Panel A callout 时写 `chassis_callouts: absent`，不得缺字段冒充 true。
+    - PASS 前 SBS：`sbs_regions[]` 增加 `kind: chassis_callout_tip`。缺这一类，本项为 false。
+    清单 `gold_bars/fig01_chassis_callout_tips_t51u/README.md`。[paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1) 引用本条，不另写阈值。尖和尾仍从这一张 ORIG 重测；贴上一轮的质心 = 复用 = FAIL。
+
 ## 门禁
-`qa/<fig>_nn_heatmap_layout.json`：`nn_schematic_ok`, `heatmap_grade_ok`, `arrow_referent_ok`, `whitespace_ok`, `nn_line_weight_ok`, `cars_1to1_ok`, `arrow_loom_tail_ok`, `heatmap_orig_match_ok`, `validation_panel_ok`, `panel_b_arrows_1to1_ok`, `proportion_measure_ok`, `arrow_bend_match_ok`, `layer_overlap_ok`, `font_role_ok`, `guardian_nn_heatmap_whitespace_ok`, `whitespace_ratio_ok`, `sibling_edge_ok`, `validation_inter_heatmap_arrows_ok`, `panel_b_hardware_arrows_ok`, `fbg_input_topology_ok`, `heatmap_progressive_ok`, `recommended_fork_clean_ok`, `polyline_text_clearance_ok`, `heatmap_ppt_blocks_ok`, `guardian_nn_vertical_ok`, `validation_bullet_layout_ok`, `panel_c_rtd_box_ok`, `chassis_triple_arrow_ok`, `measure_json[]`, `sbs_regions[]`, `failing_ids[]`, `pass`。
-任一项 false，缺少比例量测 JSON、`diag/<fig>_whitespace_ratio.json`、`diag/<fig>_fbg_input_topology.json`、`diag/<fig>_heatmap_progressive.json`、`diag/<fig>_guardian_vertical.json` 或 `diag/<fig>_panel_c_rtd.json`，或 `sbs_regions[]` 缺 bend / overlap / font / whitespace / inter_heatmap_arrow / hardware_arrow / fbg_input / heatmap_output_trio / heatmap_validation_trio / recommended_fork / inverse_polyline / heatmap_blocks / guardian_vertical / validation_bullets / panel_c_rtd / chassis_triple → 不得宣称 PASS，不得上传 Drive。散文「ORIG 级」不能代替这些字段。没有 FBG Input 的图在门禁里写 `fbg_input: absent`；没有 Recommended 分叉、Inverse Head 折线、Guardian/FBG 块、Validation 子弹、Panel C 或 Chassis 三支箭头时，写对应的 `absent`，不得缺字段冒充 true。Kevin OCR t48u 与 Kevin layout t49u 仍单独过，不能用本文件的 `pass` 代替。
+`qa/<fig>_nn_heatmap_layout.json`：`nn_schematic_ok`, `heatmap_grade_ok`, `arrow_referent_ok`, `whitespace_ok`, `nn_line_weight_ok`, `cars_1to1_ok`, `arrow_loom_tail_ok`, `heatmap_orig_match_ok`, `validation_panel_ok`, `panel_b_arrows_1to1_ok`, `proportion_measure_ok`, `arrow_bend_match_ok`, `layer_overlap_ok`, `font_role_ok`, `guardian_nn_heatmap_whitespace_ok`, `whitespace_ratio_ok`, `sibling_edge_ok`, `validation_inter_heatmap_arrows_ok`, `panel_b_hardware_arrows_ok`, `fbg_input_topology_ok`, `heatmap_progressive_ok`, `recommended_fork_clean_ok`, `polyline_text_clearance_ok`, `heatmap_ppt_blocks_ok`, `guardian_nn_vertical_ok`, `validation_bullet_layout_ok`, `panel_c_rtd_box_ok`, `chassis_triple_arrow_ok`, `chassis_callout_tip_ok`, `measure_json[]`, `sbs_regions[]`, `failing_ids[]`, `pass`。
+任一项 false，缺少比例量测 JSON、`diag/<fig>_whitespace_ratio.json`、`diag/<fig>_fbg_input_topology.json`、`diag/<fig>_heatmap_progressive.json`、`diag/<fig>_guardian_vertical.json`、`diag/<fig>_panel_c_rtd.json` 或 `diag/<fig>_chassis_callout_tips.json`，或 `sbs_regions[]` 缺 bend / overlap / font / whitespace / inter_heatmap_arrow / hardware_arrow / fbg_input / heatmap_output_trio / heatmap_validation_trio / recommended_fork / inverse_polyline / heatmap_blocks / guardian_vertical / validation_bullets / panel_c_rtd / chassis_triple / chassis_callout_tip → 不得宣称 PASS，不得上传 Drive。散文「ORIG 级」不能代替这些字段。没有 FBG Input 的图在门禁里写 `fbg_input: absent`；没有 Recommended 分叉、Inverse Head 折线、Guardian/FBG 块、Validation 子弹、Panel C、Chassis 三支箭头或 Panel A 的 RTD/多点 T/稀疏 ε callout 时，写对应的 `absent`，不得缺字段冒充 true。`chassis_callout_tip_ok` 还要求尖心质心清单出现在 `measure_json[]`。Kevin OCR t48u 与 Kevin layout t49u 仍单独过，不能用本文件的 `pass` 代替。t50u 的版式理论是另一份 JSON，不在这里改写。
 
 ## 反馈
 `user_feedback_*/t40u_nn_heatmap_arrow_whitespace/` → 本技能 + botdraw。
@@ -117,3 +132,4 @@ description: >-
 `user_feedback_*/t46u_nn_whitespace_arrow/` → 留白比、兄弟边、Ref/Pred/Err 原生箭头、线宽略加粗、硬件箭头。清单 `gold_bars/fig01_nn_whitespace_arrow_t46u/README.md`。
 `user_feedback_*/t48u_heatmap_progressive/` → FBG 稀疏 Δλ(t) 与虚线引线、两组热图循序渐进。清单 `gold_bars/fig01_heatmap_progressive_t48u/README.md`。Kevin OCR t48u 不在这个目录里改。
 `user_feedback_*/t49u_arrow_heatmap_panelc/` → Recommended 干净分叉、Inverse Head 折线不压字、PPT 分层色块、Guardian/FBG 偏低、Validation 子弹、Panel C 独立 RTD 盒、Chassis 三支箭头不叠。清单 `gold_bars/fig01_t49u_arrow_heatmap_panelc/README.md`。Kevin layout t49u 不在这个目录里改。不重建图。
+`user_feedback_*/t51u_chassis_callout_tips/` → Panel A 的 RTD / 多点 T / 稀疏 ε 尖点与质心清单。清单 `gold_bars/fig01_chassis_callout_tips_t51u/README.md`。t40u–t49u 不在这个目录里改。不重建图。
