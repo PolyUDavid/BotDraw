@@ -8,14 +8,16 @@ description: >-
   card_title_clearance_ok, visual_harmony_ok. Fig01: flatten the 4-scale
   Fourier, keep Sparse FBG input off the dots, shrink Guardian NN, keep
   Validation cards clear of titles. Also lock t46u whitespace_ratio_ok and
-  sibling_edge_ok (thresholds live in nn-heatmap-layout). Locked into
-  botdraw. Runtime still loads botdraw once.
+  sibling_edge_ok (thresholds live in nn-heatmap-layout). Daniel t49u
+  polyline clearance, Guardian/FBG vertical position, and Validation bullet
+  packing are cited here; their thresholds stay in nn-heatmap-layout.
+  Locked into botdraw. Runtime still loads botdraw once.
 ---
 # paper-figure-visual-layout-harmony（Daniel t45u）
 
 **失败类：** 框不重叠、OCR 叠字也绿，版面仍然不和谐。四尺度 Fourier 被堆成一摞；Sparse FBG 的输入字压在点上；Guardian NN 比 ORIG 大；Validation 卡片吃掉标题。
 
-Kevin 的 t48u/t49u 只证明字高、叠字和叠图。本技能是其后的比例与间隙门禁。Daniel Fig01 t48u（热图循序渐进、FBG 输入）是另一道门，不在这句里。流程禁复用见 [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1)。字号比与模块位置仍走 [paper-figure-ocr-proportion-layout](sand-workflow:paper-figure-ocr-proportion-layout)。同角色字号与叠图仍走 [paper-figure-layout-distribution](sand-workflow:paper-figure-layout-distribution)。
+Kevin 的 t48u/t49u 只证明字高、叠字和叠图。本技能是其后的比例与间隙门禁。Daniel Fig01 t48u（热图循序渐进、FBG 输入）是另一道门，不在这句里。Daniel t49u 的折线间隙、Guardian/FBG 高低和 Validation 子弹只在文末引用，阈值在 nn-heatmap-layout。流程禁复用见 [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1)。字号比与模块位置仍走 [paper-figure-ocr-proportion-layout](sand-workflow:paper-figure-ocr-proportion-layout)。同角色字号与叠图仍走 [paper-figure-layout-distribution](sand-workflow:paper-figure-layout-distribution)。
 
 金标清单：`gold_bars/fig01_visual_layout_harmony_t45u/checklist.md`（只 checklist，不提交大体积 orig.png）。
 
@@ -30,7 +32,7 @@ Kevin 的 t48u/t49u 只证明字高、叠字和叠图。本技能是其后的比
     - 文字对标记/点：间隙 ≥ max(0.35 × 字高, 1.5 × 标记直径)，且 IoU = 0。
     - 模块 gutter：同一对兄弟，重绘 gutter ≥ 0.92 × ORIG gutter。ORIG 本身挤，只允许按 t13u 加 gutter，并写入 `diag/<fig>_layout_improve.json`；没有这条记录时，gutter ≤ 1.25 × ORIG。
     - 卡片与标题：间隙 ≥ 0.4 × 标题字高，IoU = 0。ORIG 把标题嵌在卡片头带里时，重绘也只放在那条头带里。
-    - 字与箭头的间隙仍归 t48u，不在这里放宽。
+    - 字与箭头的间隙仍归 Kevin t48u，不在这里放宽。Inverse Head→ECTM / Q_rev / ε_pl 折线不压字是 Daniel t49u 的 `polyline_text_clearance_ok`，阈值在 nn-heatmap-layout，不在这里放宽。
 5. **长宽比（aspect fitness）。** 每个模块 `| (w/h)_redraw / (w/h)_orig − 1 | ≤ 0.08`。禁止把 Fourier 尺度拉成高条去填一层竖堆，也禁止把 Validation 卡片压扁给过大的 NN 让位。
 6. **视觉重量（optical weight）。** 示意图的宽、高、面积都要落在 ORIG 的 0.92–1.08。超过就整组缩回量到的框（节点、笔画、示意图内的字一起缩）。稀疏点保持 ORIG 直径（0.92–1.08）；禁止把点放大去填 ORIG 故意留空的地方。密图内部死白仍归 `whitespace_ok`，两条同时有效。
 7. **先摊平再堆叠（flatten-before-stack）。** ORIG 把同级元素放在一条横带里，重绘就保持一条横带。只有 ORIG 自己堆叠时才堆叠。横带判定：同级并集 `w/h ≥ 1.4`，且各中心的 y 跨度 ≤ 并集高度的 0.35。重绘必须仍满足这两条，同级高度 max/min ≤ 1.08，阅读顺序跟 ORIG 从左到右。带子挤时，整组一起缩或加宽带子，禁止折成 2×2 或竖塔。
@@ -71,7 +73,18 @@ PASS 前对这四个在场原型各做一张 SBS 裁切（ORIG | 重绘），记
 
 没有这组 Guardian NN + 三热图时，写入 `absent[]`: `"guardian_nn_heatmaps"`，不得缺字段冒充 true。清单 `gold_bars/fig01_nn_whitespace_arrow_t46u/README.md`。
 
+## Daniel t49u 位置与间隙（阈值不在这里）
+
+上面七条和 t45u 五项不改。t46u 的 ±15% 也不改。下面三项的数字只在 [paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout)。本文件不把它们写进 `qa/<fig>_visual_layout_harmony.json` 的 `pass` 公式，避免和第二套阈值分叉。清单 `gold_bars/fig01_t49u_arrow_heatmap_panelc/README.md`。
+
+- **`polyline_text_clearance_ok`。** Inverse Head→ECTM、Inverse Head→Q_rev、Inverse Head→ε_pl 的折线不压文字。t45u 的文字对点间隙不代替这组折线。
+- **`guardian_nn_vertical_ok`。** Guardian NN 与 FBG input 在画框下部，跟 ORIG 的偏低位置。t45u 的 `schematic_scale_ok` 只锁尺度（缩回量到的框），不锁高低。
+- **`validation_bullet_layout_ok`。** Validation 子弹更大、更紧、留白更少。t45u 的卡片对标题不代替子弹排版。
+
+Kevin 的同类型字号与叠图 t49u 仍是另一道门。Daniel t49u 也不改擦掉重画。Runtime 仍只加载 [botdraw](sand-workflow:botdraw) 一次。
+
 ## 反馈
 
 `user_feedback_*/t45u_visual_layout_harmony/` → 本技能 + [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1)。Runtime 仍只加载 [botdraw](sand-workflow:botdraw) 一次。
 `user_feedback_*/t46u_nn_whitespace_arrow/` → `whitespace_ratio_ok` 与 `sibling_edge_ok`。数字在 nn-heatmap-layout。
+`user_feedback_*/t49u_arrow_heatmap_panelc/` → 折线不压字、Guardian/FBG 偏低、Validation 子弹更紧。数字在 nn-heatmap-layout。清单 `gold_bars/fig01_t49u_arrow_heatmap_panelc/README.md`。

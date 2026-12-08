@@ -1,11 +1,13 @@
 ---
 name: botdraw
 description: >-
-  PRIMARY BotDraw entry. Quality-first (t27u); t12–t48 craft locks incl.
+  PRIMARY BotDraw entry. Quality-first (t27u); t12–t49 craft locks incl.
   arrow-proofread 校审, panel-block-detail, nn-heatmap-layout,
   forbid-reuse-1to1, visual-layout-harmony; t46u–t48u whitespace, hardware
   arrows, Elastic-strain T-junction, FBG Δλ(t), progressive heatmaps.
-  Runtime botdraw once.
+  Daniel t49u: Fig03+ ~60 figs quality-first serious 1:1, speed secondary;
+  clean Recommended T-fork, polyline clearance, PPT heatmap blocks, Panel C.
+  Runtime botdraw once. Wipe-not-reuse unchanged.
 ---
 # botdraw — 主入口
 
@@ -13,12 +15,14 @@ description: >-
 
 **下一台 bot：只加载本技能一次。**
 
-## 优先级（t27u）
+## 优先级（t27u · Daniel t49u）
 质量好 + 高效准确；禁随便搞与技能仪式。见 [throughput](sand-workflow:paper-figure-throughput)。
+**Daniel t49u：** Fig03 起大约 60 张图，质量第一、认真 1:1；速度是第二位。不得为了赶完这一批把 1:1 做松。t27u 仍然有效；t49u 只点名这一批的次序。不重建已锁定的图来演示这条优先级。Runtime 仍只加载本技能一次。
 
 ## Runtime
-Skill 一次 botdraw → 量测（边清单+方向+弯折 waypoint+板块细节+箭头长度与尖尾+NN 拓扑/线宽/节点+热图构图+参照+死白+双车+Panel B 块+OCR 比例+叠层+同角色字号+视觉和谐）→ 一次 builder → 批 gates（含 **arrow-proofread 校审** + block_detail + nn_heatmap + forbid-reuse + visual-layout-harmony）→ SBS 裁切自检。Runtime 仍只加载本技能一次。
+Skill 一次 botdraw → 量测（边清单+方向+弯折 waypoint+板块细节+箭头长度与尖尾+NN 拓扑/线宽/节点+热图构图+参照+死白+双车+Panel B 块+OCR 比例+叠层+同角色字号+视觉和谐+Recommended 分叉+折线间隙+热图色块+Panel C 盒子）→ 一次 builder → 批 gates（含 **arrow-proofread 校审** + block_detail + nn_heatmap + forbid-reuse + visual-layout-harmony）→ SBS 裁切自检。Runtime 仍只加载本技能一次。
 t46u–t48u：[paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout) + [paper-figure-visual-layout-harmony](sand-workflow:paper-figure-visual-layout-harmony) + [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1) — Guardian NN 与三热图留白比 ±15%、Validation Ref→Pred→Err 原生箭头、Panel B 硬件箭头与 Elastic-strain 竖茎 T 杠、FBG 稀疏 Δλ(t) 虚线引线、Output T/ε/q̇ 与 Validation 两组热图循序渐进（禁复制粘贴）。不逐条重载 Catalog。
+Daniel t49u：同一条加载。Recommended 一根茎到三张卡片，禁止中杠/侧边多余箭头；Inverse Head→ECTM / Q_rev / ε_pl 折线不压字；热图为 PPT 分层二维色块（颗粒可选）且两组仍循序渐进；Guardian NN 与 FBG input 在画框下部；Validation 子弹更大、更紧、留白更少；Panel C 车下独立 RTD/温度计盒子；Chassis 到右侧面板的三支箭头不叠。擦掉重画不改。
 
 ## 锁定要点
 - 边完整 + 正交弯折、端点接满（t29u）：[workflow-edges-complete](sand-workflow:paper-figure-workflow-edges-complete) · [native-ppt-arrows](sand-workflow:paper-figure-native-ppt-arrows)
@@ -34,6 +38,7 @@ t46u–t48u：[paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-hea
 - **留白 / 热图间箭头 / 硬件箭头（t46u）**：[paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout)，`whitespace_ratio_ok` 与 `sibling_edge_ok` 同时写入 [paper-figure-visual-layout-harmony](sand-workflow:paper-figure-visual-layout-harmony) — Guardian NN 与三张热图留白比 ±15%；Validation Ref→Pred→Err 原生箭头，禁止高空柱；NN 网格只略加粗到 ORIG，仍纤细，禁难看粗线；Chassis→结构/温度计尖清楚；Chassis↔interrogator↔cycler 与 interrogator→NN 清单 1:1。门禁 `guardian_nn_heatmap_whitespace_ok` · `validation_inter_heatmap_arrows_ok` · `panel_b_hardware_arrows_ok` · `nn_line_weight_ok` · `whitespace_ratio_ok` · `sibling_edge_ok`。清单 `gold_bars/fig01_nn_whitespace_arrow_t46u/README.md`
 - **Elastic-strain 分叉（t47u）**：[paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1) — 竖茎 → 水平 T 杠 → 三个头进入 Recommended 的 block depth、order depth、ECTM head，1:1。Recommended 标签不压 OMML。门禁 `panel_b_branch_arrows_ok` · `recommended_card_text_clearance_ok`。清单 `gold_bars/fig01_panel_b_branch_arrows_t47u/README.md`。擦掉重画，不复用上一张
 - **FBG 输入与热图循序渐进（Daniel t48u）**：[paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout)，并由 forbid-reuse 锁住 — FBG/Guardian Input 稀疏 Δλ(t) 与虚线引线跟 ORIG；Output T→ε→q̇ 与 Validation Ref→Pred→Err 都循序渐进，禁复制粘贴。第二组的原生箭头仍是 t46u。门禁 `fbg_input_topology_ok` · `heatmap_progressive_ok` · `validation_inter_heatmap_arrows_ok`。清单 `gold_bars/fig01_heatmap_progressive_t48u/README.md`。Kevin OCR t48u（`ocr_font_overlap`）仍是另一道门。Runtime 仍只加载本技能一次
+- **箭头 / 热图色块 / Panel C（Daniel t49u）**：[paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout)，并由 [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1) 锁住。位置与间隙在 [paper-figure-visual-layout-harmony](sand-workflow:paper-figure-visual-layout-harmony) 只引用、不另写阈值。Recommended T 形分叉是一根茎到三张卡片，禁止中杠或侧边箭头把 recommendation 读成互相推荐（t47u 的竖茎、T 杠、三个头仍然有效）。Inverse Head→ECTM / Q_rev / ε_pl 折线不压文字。热图是 PPT 分层二维色块，颗粒可选，两组循序渐进仍要过。Guardian NN 与 FBG input 在画框下部。Validation 子弹更大、更紧、留白更少。Panel C 在车下有独立 RTD/温度计盒子。Chassis 到右侧面板的三支箭头不叠。门禁 `recommended_fork_clean_ok` · `polyline_text_clearance_ok` · `heatmap_ppt_blocks_ok` · `guardian_nn_vertical_ok` · `validation_bullet_layout_ok` · `panel_c_rtd_box_ok` · `chassis_triple_arrow_ok`。清单 `gold_bars/fig01_t49u_arrow_heatmap_panelc/README.md`。这不是 Kevin 的同类型字号与叠图 t49u。擦掉重画不改。不重建图。Runtime 仍只加载本技能一次
 - 轴朝外：[layout-gates](sand-workflow:paper-figure-layout-gates)
 - A2D：[a2d-gold-refine](sand-workflow:paper-figure-a2d-gold-refine) + `gold_bars/owner_a2d_t24u/`
 - t12–t19：MSO / OCR / textbox / chart labels / containment

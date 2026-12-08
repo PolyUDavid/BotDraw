@@ -7,8 +7,9 @@ description: >-
 ---
 # paper-figure-throughput（t22u · t25–t27u）
 
-## 优先级（Daniel t27u）
+## 优先级（Daniel t27u · Daniel t49u）
 **质量好 + 高效准确** 第一。时间参考（金标曾一批约 1 小时）只说明「可以又快又好」，**不是死 deadline**；禁止为赶时随便搞。
+**Daniel t49u：** Fig03 起大约 60 张图，质量第一、认真 1:1，速度第二。不得为了赶完这一批把 1:1 做松。细则在 [botdraw](sand-workflow:botdraw)。本文件的 measure-once 流程不改。Runtime 仍只加载 botdraw 一次。
 
 ## 硬合同
 1. Runtime **只 Skill 一次** [botdraw](sand-workflow:botdraw)。禁 Catalog 仪式。
