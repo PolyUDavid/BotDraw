@@ -1,7 +1,7 @@
 ---
 name: botdraw
 description: >-
-  PRIMARY BotDraw entry. Quality-first (t27u); t12–t43 craft locks incl.
+  PRIMARY BotDraw entry. Quality-first (t27u); t12–t44 craft locks incl.
   arrow-proofread 校审, panel-block-detail, nn-heatmap-layout,
   forbid-reuse-1to1; Runtime botdraw once.
 ---
@@ -15,7 +15,7 @@ description: >-
 质量好 + 高效准确；禁随便搞与技能仪式。见 [throughput](sand-workflow:paper-figure-throughput)。
 
 ## Runtime
-Skill 一次 botdraw → 量测（边清单+方向+板块细节+箭头长度与尖尾+NN 拓扑/线宽/节点+热图构图+参照+死白+双车+Panel B 块+OCR 比例）→ 一次 builder → 批 gates（含 **arrow-proofread 校审** + block_detail + nn_heatmap + forbid-reuse）→ SBS。
+Skill 一次 botdraw → 量测（边清单+方向+弯折 waypoint+板块细节+箭头长度与尖尾+NN 拓扑/线宽/节点+热图构图+参照+死白+双车+Panel B 块+OCR 比例+叠层+同角色字号）→ 一次 builder → 批 gates（含 **arrow-proofread 校审** + block_detail + nn_heatmap + forbid-reuse）→ SBS 裁切自检。Runtime 仍只加载本技能一次。
 
 ## 锁定要点
 - 边完整 + 正交弯折、端点接满（t29u）：[workflow-edges-complete](sand-workflow:paper-figure-workflow-edges-complete) · [native-ppt-arrows](sand-workflow:paper-figure-native-ppt-arrows)
@@ -26,6 +26,7 @@ Skill 一次 botdraw → 量测（边清单+方向+板块细节+箭头长度与�
 - **禁止复用、串行 1:1（t37u–t41u）**：[paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1) — 不复用上一张图或上一轮重绘；一次一图；尖和尾都量；确认完当前图再画下一张。Runtime 仍只加载本技能一次
 - **Panel B 骨干箭头 1:1（t42u）**：Panel B 整张神经/模型骨干架构箭头按 ORIG 临摹。边清单只量一次（`diag/<fig>_workflow_edges.json`），再走 [workflow-edges-complete](sand-workflow:paper-figure-workflow-edges-complete) + [native-ppt-arrows](sand-workflow:paper-figure-native-ppt-arrows) + [arrow-proofread](sand-workflow:paper-figure-arrow-proofread)。门禁 `panel_b_arrows_1to1_ok`
 - **先量准再按比例画（t43u）**：一次量 ORIG（OCR 角色比、质心、gutter、箭头长度、NN 笔画/节点 px、车比例、热图分块、Panel B 块）再 px→PPT 1:1。配对 [paper-figure-ocr-proportion-layout](sand-workflow:paper-figure-ocr-proportion-layout) + [paper-figure-hierarchical-measure](sand-workflow:paper-figure-hierarchical-measure)。门禁 `proportion_measure_ok`。PASS 前须有 `diag/<fig>_ocr_proportion.json` 与 `diag/<fig>_ocr_layout.json`（或同等量测 JSON）
+- **弯折 / 叠层 / 字号（t44u）**：[paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1) + [paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout) — 箭头弯折量 waypoint 跟 ORIG；禁止叠层（Q-FLN 与分支标题、ε 压进 Closure、Cross-Gating 头堆叠、字穿箭头）；同角色 Q/ε 同字号，拥挤标签调开。PASS 前自检这三类 SBS 裁切。门禁 `arrow_bend_match_ok` · `layer_overlap_ok` · `font_role_ok`。清单 `gold_bars/fig01_arrow_bend_overlap_font_t44u/checklist.md`。Runtime 仍只加载本技能一次
 - 轴朝外：[layout-gates](sand-workflow:paper-figure-layout-gates)
 - A2D：[a2d-gold-refine](sand-workflow:paper-figure-a2d-gold-refine) + `gold_bars/owner_a2d_t24u/`
 - t12–t19：MSO / OCR / textbox / chart labels / containment

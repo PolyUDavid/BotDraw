@@ -2,9 +2,10 @@
 name: paper-figure-workflow-edges-complete
 description: >-
   Use when paper-figure redraw is missing arrows/edges (t23u), uses ugly
-  diagonals / floating stubs (t29u), or Panel B neural/model-backbone arrows
-  are not a 1:1 trace (t42u). Measure ORIG edges+routes once; native PPT
-  ortho connectors in one pass. Locked into botdraw.
+  diagonals / floating stubs (t29u), Panel B neural/model-backbone arrows
+  are not a 1:1 trace (t42u), or arrow bends do not match ORIG waypoints
+  (t44u). Measure ORIG edges, routes, and bend waypoints once; native PPT
+  connectors in one pass. Locked into botdraw.
 ---
 # paper-figure-workflow-edges-complete（Daniel t23u · t29u）
 
@@ -26,6 +27,10 @@ description: >-
 ## Panel B 骨干箭头（t42u）
 Panel B 里每一条神经/模型骨干架构箭头都要 1:1 临摹 ORIG，不是抽样。边清单仍只量一次，写入 `diag/<fig>_workflow_edges.json`，`panel` 标出 Panel B，并带 `head` 与 `tail`。落笔走本技能 + [native-ppt-arrows](sand-workflow:paper-figure-native-ppt-arrows) + [arrow-proofread](sand-workflow:paper-figure-arrow-proofread)。门禁 `panel_b_arrows_1to1_ok`，见 [paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout)。缺一条、方向反、头尾不在 ORIG 同一端点 = FAIL。
 
+## 弯折位置（t44u）
+正交只说明优先 L/Z，不说明拐点在哪。每条弯折箭头量 ORIG waypoint，写入同一份边清单的 `waypoints[]`，再 1:1 落笔。门禁 `arrow_bend_match_ok`。该弯却拉直、多拐、或拐点不在量到的位置 = FAIL。字穿箭头同时失败 `layer_overlap_ok`。见 [paper-figure-nn-heatmap-layout](sand-workflow:paper-figure-nn-heatmap-layout) 与 [paper-figure-forbid-reuse-1to1](sand-workflow:paper-figure-forbid-reuse-1to1)。清单 `gold_bars/fig01_arrow_bend_overlap_font_t44u/checklist.md`。
+
 ## 反馈
 `user_feedback_*/t29u_ortho_arrows_text/` → 本技能 + native-ppt-arrows + botdraw。
 `user_feedback_*/t42u_panel_b_arrows_1to1/` → Panel B 边清单。
+`user_feedback_*/t44u_arrow_bend_overlap_font/` → 弯折 waypoint。
